@@ -140,7 +140,7 @@ export default function ResetPassword() {
       {
         success && <Message title="Password Reset!" message="Your password has been updated successfully. You can now login with your new password." action={() => {
           toast.dismiss()
-          navigate('/auth/')
+          navigate('/auth/email')
         }} btnLabel="Sign In" />
       }
     </>

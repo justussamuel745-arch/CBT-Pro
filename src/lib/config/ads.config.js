@@ -3,10 +3,7 @@ export const monetagConfig = {
   excludedRoutes: [
     "/study-simulator",
     "/simulator",
-    "/auth",
-    "/auth/signup",
-    "/auth/forgot-password",
-    "/auth/reset-password",
+    "/auth", // also covers every /auth/* page (email, forgot/reset password)
   ]
 };
 

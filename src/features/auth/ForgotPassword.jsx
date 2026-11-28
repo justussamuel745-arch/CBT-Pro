@@ -80,7 +80,7 @@ export function ForgotPassword() {
             </form>
 
             <div className="forget-back">
-              Remember your password? <Link to="/auth">Back to Login</Link>
+              Remember your password? <Link to="/auth/email">Back to Login</Link>
             </div>
           </div>
 

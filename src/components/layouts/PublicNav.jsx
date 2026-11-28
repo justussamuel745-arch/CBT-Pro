@@ -20,7 +20,7 @@ export function PublicNav() {
       : [{ icon: 'fa-unlock', label: 'Activate now', to: '/payment' }]
     : [
         { icon: 'fa-right-to-bracket', label: 'Sign In', to: '/auth' },
-        { icon: 'fa-user-plus', label: 'Sign Up', to: '/auth/signup' },
+        { icon: 'fa-user-plus', label: 'Sign Up', to: '/auth' },
         { icon: 'fa-user', label: 'Continue as guest', to: GUEST_PATH },
       ]
 
@@ -63,7 +63,7 @@ export function PublicNav() {
               ) : (
                 <>
                   <Link to="/auth" className="btn btn-outline public-nav-signin">Sign In</Link>
-                  <Link to="/auth/signup" className="btn btn-primary">Sign Up</Link>
+                  <Link to="/auth" className="btn btn-primary">Sign Up</Link>
                 </>
               )}
             </div>

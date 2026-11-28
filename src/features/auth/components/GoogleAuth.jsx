@@ -1,12 +1,16 @@
-import { useState, useRef, useEffect, memo } from 'react';
+import { useRef, useState, memo } from 'react';
 import { useNavigate } from 'react-router';
-import { GoogleLogin } from "@react-oauth/google";
-import { useToast } from '../Signin';
+import { ThemedGoogleLogin } from '@/components/common/ThemedGoogleLogin';
+import { useElementWidth } from '@/hooks/useElementWidth';
+import { useToast } from './AuthFeedback';
+import { useAuthSession } from '../hooks/useAuthSession';
 import { getErrorMessage } from '@lib/api/errors';
 import { authStore } from '@/stores/authStore';
-import { userStore } from '@/stores/userStore';
-import { scheduledExamStore } from '@/stores/scheduledExamStore';
 import './GoogleAuth.css';
+
+// Google only renders its button between these widths (px)
+const GOOGLE_MIN_WIDTH = 200;
+const GOOGLE_MAX_WIDTH = 400;
 
 function getGoogleAuthToast(error) {
   // Network failure — request never reached the server
@@ -79,92 +83,66 @@ function getGoogleAuthToast(error) {
   }
 }
 
-// GoogleButtonLoading.jsx
-function GoogleButtonLoading( ) {
+function GoogleButtonLoading() {
   return (
-    <button
-      className="gsi-btn"
-      aria-busy={true}
-      data-testid="google-loading"
-    >
+    <button type="button" className="gsi-btn" aria-busy="true" disabled data-testid="google-loading">
       <span className="gsi-spinner" aria-hidden="true" />
       <span className="gsi-text">Signing in…</span>
     </button>
   );
 }
 
+/* "Continue with Google" — one button for both sign in and sign up.
+   The backend creates the account on first use.
+   onBusyChange(boolean) lets the parent disable its other actions meanwhile. */
+export const GoogleAuth = memo(function GoogleAuth({ onBusyChange }) {
+  const googleAuth = authStore((state) => state.googleAuth);
+  const loadSession = useAuthSession();
+  const wrapRef = useRef(null);
+  const width = useElementWidth(wrapRef, { min: GOOGLE_MIN_WIDTH, max: GOOGLE_MAX_WIDTH, initial: 360 });
+  const [isLoading, setIsLoading] = useState(false);
+  const toast = useToast();
+  const navigate = useNavigate();
 
-export const GoogleAuth = memo(function GoogleAuth({ dividerLabel, action, busy, setBusy }) {
-  const googleAuth = authStore(state => state.googleAuth)
-  const { fetchUserInfo, fetchUserHistory } = userStore(state => state)
-  const getDashboardInfo = scheduledExamStore(state => state.getDashboardInfo)
-  const googleWrapRef = useRef(null);
-  const [googleWidth, setGoogleWidth] = useState(360);
-  const [isLoading, setIsLoading] = useState(false)
-  const toast = useToast()
+  const setBusy = (busy) => {
+    setIsLoading(busy);
+    onBusyChange?.(busy);
+  };
 
-  const navigate = useNavigate()
-
-  useEffect(() => {
-    if (googleWrapRef.current) {
-      setGoogleWidth(googleWrapRef.current.offsetWidth);
+  async function handleSuccess(credentialResponse) {
+    try {
+      setBusy(true);
+      await googleAuth(credentialResponse);
+      await loadSession().catch(() => {});
+      navigate('/');
+    } catch (error) {
+      toast.push(getGoogleAuthToast(error));
+    } finally {
+      setBusy(false);
     }
-  }, []);
+  }
 
-  const isSigningIn = busy === 'local'
+  function handleError() {
+    toast.push({
+      type: 'error',
+      title: 'Google sign-in cancelled',
+      message: 'The Google sign-in window was closed or failed to load. Please try again.',
+    });
+  }
 
   return (
-    <>
-      <div className="auth-divider">
-        <span>{dividerLabel}</span>
-      </div>
-
-      <div 
-        className="auth-google-wrap" 
-        ref={googleWrapRef}
-        style={{
-          opacity: isSigningIn ? '0.5' : '1',
-          pointerEvents: isSigningIn ? 'None' : 'auto'
-        }}
-      >
-        { isLoading 
-            ? <GoogleButtonLoading />
-            : <GoogleLogin
-                width={googleWidth}
-                shape="pill"
-                theme="outline"
-                text={action}
-                logo_alignment="center"
-                onSuccess={async (credentialResponse) => {
-                  try {
-                    setIsLoading(true)
-                    setBusy('google')
-                    await googleAuth(credentialResponse)
-                    await Promise.all([
-                      fetchUserInfo(),
-                      fetchUserHistory()
-                    ])
-                      .then(() => getDashboardInfo())
-                      .catch(() => {})
-                    navigate('/')
-                  } catch (error) {
-                    toast.push(getGoogleAuthToast(error))
-                  } finally {
-                    setIsLoading(false)
-                    setBusy(null)
-                  }
-                }}
-                onError={() => {
-                  console.log("Google Auth Failed")
-                  toast.push({
-                    type: 'error',
-                    title: 'Google sign-in cancelled',
-                    message: 'The Google sign-in window was closed or failed to load. Please try again.',
-                  });
-                }}
-              />
-        }
-      </div>
-    </>
-  )
-})
+    <div className="auth-google-wrap" ref={wrapRef}>
+      {isLoading
+        ? <GoogleButtonLoading />
+        : (
+          <ThemedGoogleLogin
+            width={width}
+            text="continue_with"
+            logo_alignment="center"
+            onSuccess={handleSuccess}
+            onError={handleError}
+          />
+        )}
+    </div>
+  );
+});

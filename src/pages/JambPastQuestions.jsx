@@ -123,7 +123,7 @@ export default function JambPastQuestions() {
           <div className="pq-hero-actions">
             <a href="#subjects" className="btn btn-primary">Browse subjects</a>
             {
-              !token && <Link to="/auth/signup" className="btn btn-outline btn-hero-outline">Create free account</Link>
+              !token && <Link to="/auth" className="btn btn-outline btn-hero-outline">Create free account</Link>
             }
           </div>
 
@@ -302,7 +302,7 @@ export default function JambPastQuestions() {
                   <h2>Start practicing JAMB past questions today</h2>
                   <p>Create a free account to save your scores, track your progress and unlock the full CBT simulator.</p>
                   <div className="cta-actions">
-                    <Link to="/auth/signup" className="btn btn-hero">Create Free Account</Link>
+                    <Link to="/auth" className="btn btn-hero">Create Free Account</Link>
                     <a href="#subjects" className="btn btn-hero cta-ghost">Choose a subject</a>
                   </div>
                 </Reveal>

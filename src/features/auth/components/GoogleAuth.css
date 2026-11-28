@@ -1,86 +1,59 @@
-  .auth-divider {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 1.5rem 0 1.25rem;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: 500;
-  }
+.auth-google-wrap {
+  width: 100%;
+  min-height: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
 
-  .auth-divider::before,
-  .auth-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+/* Shown while the Google sign-in is being verified. Matches the Google
+   button in both themes (outline in light mode, filled black in dark). */
+.gsi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  background: var(--card);
+  border: 0.0625rem solid var(--border);
+  border-radius: 999px;
+  font-family: 'Roboto', var(--font, 'Inter'), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+}
 
-  .auth-google-wrap {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
+.gsi-btn:disabled {
+  cursor: progress;
+}
 
-  .auth-google-wrap>div {
-    width: 100% !important;
-  }
+:root[data-theme="dark"] .gsi-btn {
+  background: #131314;
+  border-color: #131314;
+  color: #e3e3e3;
+}
 
-  .gsi-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
-    width: 100%;
-    height: 2.5rem;
-    padding: 0 0.75rem;
-    background: var(--card);
-    border: 0.0625rem solid var(--border);
-    border-radius: 0.25rem;
-    font-family: 'Roboto', var(--font, 'Inter'), system-ui, sans-serif;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #3c4043;
-    cursor: pointer;
-    transition: background 0.15s, box-shadow 0.15s;
-  }
+.gsi-text {
+  white-space: nowrap;
+}
 
-  .gsi-btn:hover:not(:disabled) {
-    background: var(--c-subtle);
-    box-shadow: 0 0.0625rem 0.125rem rgba(60, 64, 67, .3);
-  }
+.gsi-spinner {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0.1875rem solid var(--border);
+  border-top-color: #4285F4;
+  border-radius: 50%;
+  animation: gsi-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
 
-  .gsi-btn:disabled {
-    cursor: default;
-    opacity: 0.85;
-  }
+@keyframes gsi-spin {
+  to { transform: rotate(360deg); }
+}
 
-  .gsi-icon {
-    flex-shrink: 0;
-  }
-
-  .gsi-text {
-    white-space: nowrap;
-  }
-
+@media (prefers-reduced-motion: reduce) {
   .gsi-spinner {
-    width: 1.125rem;
-    height: 1.125rem;
-    border: 0.1875rem solid var(--border);
-    border-top-color: #4285F4;
-    border-radius: 50%;
-    animation: gsi-spin 0.7s linear infinite;
-    flex-shrink: 0;
+    animation: none;
   }
-
-  @keyframes gsi-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .gsi-spinner {
-      animation: none;
-    }
-  }
+}

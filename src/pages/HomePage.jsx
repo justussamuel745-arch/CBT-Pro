@@ -262,7 +262,7 @@ export default function HomePage() {
             <h2>Your 300+ score starts today</h2>
             <p>Stop guessing. Start practicing. Everything you need to prepare like a top JAMB candidate.</p>
             <div className="cta-actions">
-              <Link to="/auth/signup" className="btn btn-hero">Create Free Account</Link>
+              <Link to="/auth" className="btn btn-hero">Create Free Account</Link>
               <Link to={GUEST_PATH} className="btn btn-hero cta-ghost">Browse as guest</Link>
             </div>
           </Reveal>

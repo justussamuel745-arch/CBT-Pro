@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from 'react-router';
-import { GoogleLogin } from "@react-oauth/google";
+import { ThemedGoogleLogin } from '@/components/common/ThemedGoogleLogin';
 import { toast } from 'react-hot-toast';
 import {  ModalDestruct, CSS } from '@/components/feedback/NotificationSystem';
 import { deleteUser } from '@lib/db/users';
@@ -70,7 +70,7 @@ export default function Delete() {
       ])
 
       setBtnText("Deleting...");
-      navigate('/auth/signup')
+      navigate('/auth')
 
     } catch (err) {
       if (!err.status) {
@@ -143,14 +143,12 @@ export default function Delete() {
                   Your account uses Google Sign-In and has no password. Re-verify with Google below to confirm it&apos;s you.
                 </p>
                 <div className="delete-google-wrap">
-                  <GoogleLogin
+                  <ThemedGoogleLogin
                     onSuccess={handleGoogleVerify}
                     onError={() => {
                       setError('Google verification failed. Please try again.');
                       toast.error('Google verification failed.');
                     }}
-                    shape="pill"
-                    theme="outline"
                     auto_select={false}
                   />
                 </div>

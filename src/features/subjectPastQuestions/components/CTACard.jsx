@@ -14,7 +14,7 @@ export function CTACard({ subject, buttons }) {
                 <h2>Start practicing { subject } past questions today</h2>
                 <p>Create a free account to save your scores, track your progress and unlock the full CBT simulator.</p>
                 <div className="cta-actions">
-                  <Link to="/auth/signup" className="btn btn-hero">Create Free Account</Link>
+                  <Link to="/auth" className="btn btn-hero">Create Free Account</Link>
                   {
                     buttons.map(btn => 
                       (
