@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { AuthShell, AuthBrand, AuthHeader } from './components/AuthShell';
+import { AuthShell, AuthHeader } from './components/AuthShell';
 import { GoogleAuth } from './components/GoogleAuth';
 import './AuthLanding.css';
 
+const FEATURES = [
+  { icon: 'fa-book-open', label: 'Past questions' },
+  { icon: 'fa-stopwatch', label: 'Timed CBT mocks' },
+  { icon: 'fa-wand-magic-sparkles', label: 'Astra AI help' },
+];
+
 /* /auth — first screen of every sign in / sign up.
    Google handles both (the account is created on first use);
-   email leads to the tabbed sign in / sign up page. */
+   email leads to the sign in / sign up page. */
 export default function AuthLanding() {
   const [googleBusy, setGoogleBusy] = useState(false);
 
@@ -15,10 +21,9 @@ export default function AuthLanding() {
       <title>Sign in or sign up - CBT Pro</title>
 
       <AuthShell>
-        <AuthBrand />
         <AuthHeader
-          title="Welcome to CBT Pro"
-          description="Practice JAMB past questions, simulate the real UTME CBT exam and get step-by-step help from Astra AI. Free to start."
+          title="Ace your JAMB UTME"
+          description="Everything you need to prepare, in one place. Free to start."
         />
 
         <div className="auth-actions">
@@ -37,6 +42,15 @@ export default function AuthLanding() {
             Continue with email
           </Link>
         </div>
+
+        <ul className="auth-features">
+          {FEATURES.map((feature) => (
+            <li key={feature.label}>
+              <i className={`fa-solid ${feature.icon}`} aria-hidden="true"></i>
+              {feature.label}
+            </li>
+          ))}
+        </ul>
       </AuthShell>
     </>
   );

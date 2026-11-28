@@ -93,16 +93,6 @@
   background: var(--primary-light);
 }
 
-.public-nav-signin {
-  display: none;
-}
-
-@media (min-width: 30em) {
-  .public-nav-signin {
-    display: inline-flex;
-  }
-}
-
 /* Desktop: [ logo ] [ links centered ] [actions], no menu icon */
 @media (min-width: 48em) {
   .public-nav .nav-content {

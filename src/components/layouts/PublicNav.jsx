@@ -19,8 +19,7 @@ export function PublicNav() {
       ? [{ icon: 'fa-gauge', label: 'Go to practice', to: '/study' }]
       : [{ icon: 'fa-unlock', label: 'Activate now', to: '/payment' }]
     : [
-        { icon: 'fa-right-to-bracket', label: 'Sign In', to: '/auth' },
-        { icon: 'fa-user-plus', label: 'Sign Up', to: '/auth' },
+        { icon: 'fa-right-to-bracket', label: 'Sign In / Sign Up', to: '/auth' },
         { icon: 'fa-user', label: 'Continue as guest', to: GUEST_PATH },
       ]
 
@@ -61,10 +60,7 @@ export function PublicNav() {
               {token ? (
                 !isActivated && <Link to="/payment" className="btn btn-outline">Activate now</Link>
               ) : (
-                <>
-                  <Link to="/auth" className="btn btn-outline public-nav-signin">Sign In</Link>
-                  <Link to="/auth" className="btn btn-primary">Sign Up</Link>
-                </>
+                <Link to="/auth" className="btn btn-primary">Get Started</Link>
               )}
             </div>
           </div>

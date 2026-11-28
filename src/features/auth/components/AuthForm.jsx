@@ -19,27 +19,25 @@ export function FieldError({ children }) {
 }
 
 /* Label + input + error (+ optional hint / extra content as children).
-   `togglable` adds a show / hide button for password inputs. */
-export function AuthField({ id, label, error, success, hint, togglable = false, type = 'text', children, ...inputProps }) {
+   `togglable` adds a show / hide button for password inputs.
+   `optional` puts an "Optional" tag on the top right of the input border. */
+export function AuthField({ id, label, error, success, hint, optional = false, togglable = false, type = 'text', children, ...inputProps }) {
   const [visible, setVisible] = useState(false);
-
-  const input = (
-    <input
-      id={id}
-      type={togglable && visible ? 'text' : type}
-      className={`auth-form-input${error ? ' auth-input-error' : ''}${success ? ' auth-input-success' : ''}`}
-      aria-invalid={error ? true : undefined}
-      {...inputProps}
-    />
-  );
 
   return (
     <div className="auth-form-group">
       <label className="auth-form-label" htmlFor={id}>{label}</label>
 
-      {togglable ? (
-        <div className="auth-password-wrapper">
-          {input}
+      <div className={`auth-input-wrap${togglable ? ' has-toggle' : ''}`}>
+        <input
+          id={id}
+          type={togglable && visible ? 'text' : type}
+          className={`auth-form-input${error ? ' auth-input-error' : ''}${success ? ' auth-input-success' : ''}`}
+          aria-invalid={error ? true : undefined}
+          {...inputProps}
+        />
+        {optional && <span className="auth-optional-tag">Optional</span>}
+        {togglable && (
           <button
             type="button"
             className="auth-password-toggle"
@@ -48,8 +46,8 @@ export function AuthField({ id, label, error, success, hint, togglable = false, 
           >
             <i className={`fas ${visible ? 'fa-eye-slash' : 'fa-eye'}`}></i>
           </button>
-        </div>
-      ) : input}
+        )}
+      </div>
 
       <FieldError>{error}</FieldError>
       {hint && <div className="auth-field-hint"><Ic.Check />{hint}</div>}

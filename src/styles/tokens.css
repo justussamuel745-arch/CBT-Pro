@@ -94,6 +94,11 @@
   /* Glass / translucent surfaces (nav, topbars, floating cards) */
   --nav-bg: rgba(255, 255, 255, 0.8);
   --surface-glass: rgba(255, 255, 255, 0.85);
+
+  /* Rich brand surfaces (hero bands) and soft ambient glows */
+  --gradient-hero: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #06b6d4 100%);
+  --glow-primary: rgb(79 70 229 / 0.2);
+  --glow-accent: rgb(6 182 212 / 0.18);
 }
 
 /* =====================================
@@ -181,6 +186,11 @@
   /* Glass / translucent surfaces — dark counterparts */
   --nav-bg: rgb(11 15 26 / 0.8);
   --surface-glass: rgb(18 24 41 / 0.82);
+
+  /* Rich brand surfaces and glows — dark counterparts */
+  --gradient-hero: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #0e7490 100%);
+  --glow-primary: rgb(99 102 241 / 0.28);
+  --glow-accent: rgb(34 211 238 / 0.14);
 }
 
 /* Optional polish: soft ambient glow behind the page, dark mode only */

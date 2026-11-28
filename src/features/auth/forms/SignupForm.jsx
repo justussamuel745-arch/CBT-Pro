@@ -16,8 +16,8 @@ function validateSignUp({ fullName, email, phoneNumber, password, confirm, email
   if (!email.trim()) errs.email = 'Enter your email address.';
   else if (!EMAIL_RE.test(email)) errs.email = 'That doesn\'t look like a valid email.';
   else if (!emailVerified) errs.email = 'Verify your email address to continue.';
-  if (!phoneNumber.trim()) errs.phoneNumber = 'Enter your phone number.';
-  else if (!/^0[789][01]\d{8}$/.test(phoneNumber.replace(/\s/g, ''))) errs.phoneNumber = 'Enter a valid Nigerian phone number (e.g. 08012345678).';
+  // Phone number is optional — only validated when something is typed
+  if (phoneNumber.trim() && !/^0[789][01]\d{8}$/.test(phoneNumber.replace(/\s/g, ''))) errs.phoneNumber = 'Enter a valid Nigerian phone number (e.g. 08012345678).';
   if (!password) errs.password = 'Choose a password.';
   else if (password.length < 6) errs.password = 'Password must be at least 6 characters.';
   if (!confirm) errs.confirm = 'Confirm your password.';
@@ -132,7 +132,9 @@ export function SignupForm({ onAccountCreated }) {
     setLoading(true);
     setFormAlert(null);
     try {
-      await signup(fields);
+      // The phone number is optional, so it is left out when empty
+      const { phoneNumber, ...rest } = fields;
+      await signup(phoneNumber.trim() ? fields : rest);
       // for tracking completed sign up with umami
       window.umami?.track('signup_completed');
       showSignUpResult('success');
@@ -185,6 +187,7 @@ export function SignupForm({ onAccountCreated }) {
           id="phone"
           type="tel"
           label="Phone Number"
+          optional
           placeholder="08012345678"
           autoComplete="tel"
           value={fields.phoneNumber}

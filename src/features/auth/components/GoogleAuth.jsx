@@ -1,16 +1,10 @@
-import { useRef, useState, memo } from 'react';
+import { useState, memo } from 'react';
 import { useNavigate } from 'react-router';
-import { ThemedGoogleLogin } from '@/components/common/ThemedGoogleLogin';
-import { useElementWidth } from '@/hooks/useElementWidth';
+import { GoogleButton } from '@/components/common/GoogleButton';
 import { useToast } from './AuthFeedback';
 import { useAuthSession } from '../hooks/useAuthSession';
 import { getErrorMessage } from '@lib/api/errors';
 import { authStore } from '@/stores/authStore';
-import './GoogleAuth.css';
-
-// Google only renders its button between these widths (px)
-const GOOGLE_MIN_WIDTH = 200;
-const GOOGLE_MAX_WIDTH = 400;
 
 function getGoogleAuthToast(error) {
   // Network failure — request never reached the server
@@ -83,23 +77,12 @@ function getGoogleAuthToast(error) {
   }
 }
 
-function GoogleButtonLoading() {
-  return (
-    <button type="button" className="gsi-btn" aria-busy="true" disabled data-testid="google-loading">
-      <span className="gsi-spinner" aria-hidden="true" />
-      <span className="gsi-text">Signing in…</span>
-    </button>
-  );
-}
-
 /* "Continue with Google" — one button for both sign in and sign up.
    The backend creates the account on first use.
    onBusyChange(boolean) lets the parent disable its other actions meanwhile. */
 export const GoogleAuth = memo(function GoogleAuth({ onBusyChange }) {
   const googleAuth = authStore((state) => state.googleAuth);
   const loadSession = useAuthSession();
-  const wrapRef = useRef(null);
-  const width = useElementWidth(wrapRef, { min: GOOGLE_MIN_WIDTH, max: GOOGLE_MAX_WIDTH, initial: 360 });
   const [isLoading, setIsLoading] = useState(false);
   const toast = useToast();
   const navigate = useNavigate();
@@ -131,18 +114,10 @@ export const GoogleAuth = memo(function GoogleAuth({ onBusyChange }) {
   }
 
   return (
-    <div className="auth-google-wrap" ref={wrapRef}>
-      {isLoading
-        ? <GoogleButtonLoading />
-        : (
-          <ThemedGoogleLogin
-            width={width}
-            text="continue_with"
-            logo_alignment="center"
-            onSuccess={handleSuccess}
-            onError={handleError}
-          />
-        )}
-    </div>
+    <GoogleButton
+      loading={isLoading}
+      onSuccess={handleSuccess}
+      onError={handleError}
+    />
   );
 });

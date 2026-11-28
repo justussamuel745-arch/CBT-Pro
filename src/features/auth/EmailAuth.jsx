@@ -1,22 +1,15 @@
 import { useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { AuthShell, AuthBrand, AuthHeader } from './components/AuthShell';
-import { AuthTabs, getTabIds } from './components/AuthTabs';
+import { AuthShell, AuthHeader } from './components/AuthShell';
 import { SigninForm } from './forms/SigninForm';
 import { SignupForm } from './forms/SignupForm';
 import './EmailAuth.css';
 
 const SIGNIN = 'signin';
 const SIGNUP = 'signup';
-const ID_PREFIX = 'email-auth';
 
-const TABS = [
-  { id: SIGNIN, label: 'Sign In' },
-  { id: SIGNUP, label: 'Sign Up' },
-];
-
-/* Everything that changes between the two tabs lives here */
-const TAB_CONTENT = {
+/* Everything that changes between sign in and sign up lives here */
+const MODE_CONTENT = {
   [SIGNIN]: {
     title: 'Welcome Back',
     description: 'Access your mock tests, AI tutor, and results.',
@@ -35,19 +28,19 @@ const TAB_CONTENT = {
   },
 };
 
-/* /auth/email — sign in and sign up behind tabs (sign in first).
-   The active tab lives in ?tab=signup so it survives a refresh. */
+/* /auth/email — sign in (default) or sign up, switched with the link at the
+   bottom. The mode lives in ?mode=signup so it survives a refresh. */
 export default function EmailAuth() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const tab = searchParams.get('tab') === SIGNUP ? SIGNUP : SIGNIN;
-  const content = TAB_CONTENT[tab];
+  const mode = searchParams.get('mode') === SIGNUP ? SIGNUP : SIGNIN;
+  const content = MODE_CONTENT[mode];
 
-  const selectTab = useCallback(
-    (next) => setSearchParams(next === SIGNUP ? { tab: SIGNUP } : {}, { replace: true }),
+  const selectMode = useCallback(
+    (next) => setSearchParams(next === SIGNUP ? { mode: SIGNUP } : {}, { replace: true }),
     [setSearchParams]
   );
-  const showSignin = useCallback(() => selectTab(SIGNIN), [selectTab]);
-  const showSignup = useCallback(() => selectTab(SIGNUP), [selectTab]);
+  const showSignin = useCallback(() => selectMode(SIGNIN), [selectMode]);
+  const showSignup = useCallback(() => selectMode(SIGNUP), [selectMode]);
 
   return (
     <>
@@ -58,30 +51,15 @@ export default function EmailAuth() {
           <i className="fa-solid fa-arrow-left" aria-hidden="true"></i> All sign-in options
         </Link>
 
-        <AuthBrand />
         <AuthHeader title={content.title} description={content.description} />
 
-        <AuthTabs
-          tabs={TABS}
-          value={tab}
-          onChange={selectTab}
-          idPrefix={ID_PREFIX}
-          label="Sign in or sign up"
-        />
-
-        <div
-          role="tabpanel"
-          id={getTabIds(ID_PREFIX, tab).panel}
-          aria-labelledby={getTabIds(ID_PREFIX, tab).tab}
-        >
-          {tab === SIGNIN
-            ? <SigninForm onCreateAccount={showSignup} />
-            : <SignupForm onAccountCreated={showSignin} />}
-        </div>
+        {mode === SIGNIN
+          ? <SigninForm onCreateAccount={showSignup} />
+          : <SignupForm onAccountCreated={showSignin} />}
 
         <div className="auth-footer">
           {content.switchPrompt}{' '}
-          <button type="button" className="auth-link-btn" onClick={() => selectTab(content.switchTo)}>
+          <button type="button" className="auth-link-btn" onClick={() => selectMode(content.switchTo)}>
             {content.switchLabel}
           </button>
         </div>
