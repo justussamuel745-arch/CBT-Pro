@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { isCrawler } from "@lib/utils/isCrawler";
 
 // Reusable hook: share it with any other component that needs connectivity state
 export function useOnlineStatus() {
@@ -84,8 +85,8 @@ export default function HilltopAdsBanner({ src, height = 250 }) {
     }
   };
 
-  // Offline: remove the whole container
-  if (!online) return null;
+  // Offline or crawler: remove the whole container (nothing is rendered, so no ad script loads)
+  if (!online || isCrawler()) return null;
 
   return (
     <aside
