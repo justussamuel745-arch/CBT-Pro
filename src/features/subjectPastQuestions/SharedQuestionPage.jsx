@@ -7,9 +7,10 @@ import { Loading } from '@/components/feedback/Loading'
 import HilltopAdsBanner from '@/components/ads/HilltopAdsBanner'
 import MonetagController from '@/components/ads/MonetagController'
 import { usePublicQuestions } from './hooks/usePublicQuestions'
-import { getSubjectPage, subjectPath } from './utils/subjectPage'
+import { buildQuestionDescription, getSubjectPage, sharedQuestionPath, subjectPath } from './utils/subjectPage'
 import { QuestionCard } from './components/QuestionCard';
 import { hilltopConfig, zonesConfig } from '@lib/config/ads.config'
+import { SITE_URL } from '@lib/config/app.js'
 import './SharedQuestionPage.css'
 
 function SharedQuestion({ subject, questionId }) {
@@ -18,6 +19,14 @@ function SharedQuestion({ subject, questionId }) {
   })
   const [answer, setAnswer] = useState(undefined)
   const question = questions.find((item) => String(item.id) === questionId)
+  const pageUrl = `${SITE_URL}${sharedQuestionPath(questionId, subject.slug)}`
+  const seoTitle = `${subject.name} JAMB Past Question | CBT Pro`
+  const seoDescription = question
+    ? buildQuestionDescription(question, subject.name)
+    : `Practise ${subject.name} JAMB past questions with answers and explanations on CBT Pro.`
+  // Failed states must not be indexed. While loading we send nothing, so a slow API
+  // can never make Google skip a page that would have loaded.
+  const failed = status === 'error' || (status === 'ready' && !question)
 
   const choose = useCallback((selectedQuestion, optionId) => {
     if (answer) return
@@ -48,7 +57,6 @@ function SharedQuestion({ subject, questionId }) {
       </div>
     )
   } else {
-    const shareUrl = `${window.location.origin}/shared-question/${encodeURIComponent(String(question.id))}/${encodeURIComponent(subject.slug)}`
     content = (
       <QuestionCard
         number={1}
@@ -56,7 +64,7 @@ function SharedQuestion({ subject, questionId }) {
         answer={answer}
         onChoose={choose}
         onReveal={reveal}
-        shareUrl={shareUrl}
+        shareUrl={pageUrl}
         subject={subject.name}
       />
     )
@@ -66,7 +74,13 @@ function SharedQuestion({ subject, questionId }) {
     <>
       <MonetagController zoneConfig={zonesConfig.sharedQuestionPage} />
       <Helmet>
-        <title>{subject.name} JAMB Past Question | CBT Pro</title>
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+        <link rel="canonical" href={pageUrl} />
+        {failed && <meta name="robots" content="noindex, follow" />}
+        <meta property="og:title" content={seoTitle} />
+        <meta property="og:description" content={seoDescription} />
+        <meta property="og:url" content={pageUrl} />
       </Helmet>
       <PublicNav />
       <main className="sq-main">

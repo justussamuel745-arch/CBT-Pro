@@ -8,6 +8,17 @@ import { SUBJECT_CONTENT, buildFallbackContent } from '../data/subjectContent'
 export const subjectPath = (slug) => `${GUEST_PATH}/${slug}`
 export const subjectTopicPath = (slug, topicSlug) => `${subjectPath(slug)}/topic/${topicSlug}`
 export const subjectYearPath = (slug, year) => `${subjectPath(slug)}/year/${year}`
+export const sharedQuestionPath = (questionId, slug) =>
+  `/shared-question/${encodeURIComponent(String(questionId))}/${encodeURIComponent(slug)}`
+
+// Plain-text meta description from a question (strips HTML tags, trims to ~155 chars)
+export const buildQuestionDescription = (question, subjectName) => {
+  const text = String(question?.question ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+  const prefix = `${subjectName} JAMB past question${question?.year ? ` (${question.year})` : ''}: `
+  const room = 155 - prefix.length
+  const body = text.length > room ? `${text.slice(0, room - 1).trimEnd()}…` : text
+  return body ? prefix + body : `${prefix}practise it with answers and explanations on CBT Pro.`
+}
 
 // Icons for the tips lists on the subject, topic and year pages
 export const TIP_ICONS = ['fa-bullseye', 'fa-lightbulb', 'fa-stopwatch', 'fa-clock-rotate-left']
