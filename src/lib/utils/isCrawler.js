@@ -1,5 +1,5 @@
 const CRAWLER_PATTERN =
-  /bot|crawl|spider|slurp|mediapartners|adsbot|apis-google|feedfetcher|facebookexternalhit|embedly|quora link preview|pinterest|whatsapp|telegram|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|python-requests|curl|wget|axios|node-fetch|go-http-client|scrapy|phantomjs|prerender/i;
+  /bot|crawl|spider|slurp|mediapartners|adsbot|apis-google|feedfetcher|facebookexternalhit|embedly|quora link preview|pinterest|whatsapp|telegram|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|python-requests|curl|wget|axios|node-fetch|go-http-client|scrapy|phantomjs|prerender|inspectiontool|googleother|google-/i;
 
 let crawlerCache;
 
