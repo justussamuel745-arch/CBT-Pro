@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router";
 
 import { loadMonetag } from "@lib//utils/monetag";
-import { monetagConfig } from "@lib/config/ads.config";
+import { monetagConfig, thirdPartyAdsEnabled } from "@lib/config/ads.config";
 import { isCrawler } from "@lib/utils/isCrawler";
 
 export default function MonetagController({ zoneConfig }) {
@@ -15,7 +15,7 @@ export default function MonetagController({ zoneConfig }) {
   );
 
   useEffect(() => {
-    if (isExcluded || isCrawler()) return;
+    if (!thirdPartyAdsEnabled || isExcluded || isCrawler()) return;
 
     loadMonetag(zoneConfig);
   }, [isExcluded]);

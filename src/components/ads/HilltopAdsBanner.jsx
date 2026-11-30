@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { thirdPartyAdsEnabled } from "@lib/config/ads.config";
 import { isCrawler } from "@lib/utils/isCrawler";
 
 // Reusable hook: share it with any other component that needs connectivity state
@@ -85,8 +86,8 @@ export default function HilltopAdsBanner({ src, height = 250 }) {
     }
   };
 
-  // Offline or crawler: remove the whole container (nothing is rendered, so no ad script loads)
-  if (!online || isCrawler()) return null;
+  // Ads switched off, offline or crawler: remove the whole container (nothing is rendered, so no ad script loads)
+  if (!thirdPartyAdsEnabled || !online || isCrawler()) return null;
 
   return (
     <aside
