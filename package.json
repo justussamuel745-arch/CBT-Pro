@@ -1,9 +1,14 @@
 {
   "name": "cbtpro",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev:app": "npm run dev --workspace apps/app",
-    "build:app": "npm run build --workspace apps/app"
+    "build:app": "npm run build --workspace apps/app",
+    "dev:web": "npm run dev --workspace apps/web",
+    "build:web": "npm run build --workspace apps/web"
   }
 }
