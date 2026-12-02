@@ -13,6 +13,8 @@
     "test:coverage": "vitest --coverage"
   },
   "dependencies": {
+    "@cbtpro/styles": "*",
+    "@cbtpro/ui": "*",
     "@react-oauth/google": "^0.13.5",
     "@react-pdf-viewer/core": "^3.12.0",
     "@react-pdf-viewer/default-layout": "^3.12.0",
