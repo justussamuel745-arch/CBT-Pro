@@ -1,15 +1,17 @@
+import { SmartLink } from '@cbtpro/ui';
+import { siteUrl } from '@cbtpro/data';
 import { useState, memo } from "react";
 import { Link } from 'react-router';
 import { Menu } from '@/components/layouts/Menu';
 import { InstallAppBanner } from '@/components/layouts/InstallAppBanner';
 import DashInstall from '@/components/layouts/DashInstall';
-import MonetagController from '@/components/ads/MonetagController';
+import { MonetagController } from '@cbtpro/ads';
 import usePushNotifications from '@/hooks/usePushNotifications';
 import { useNotifications } from '@/context/NotificationContext';
 import { authStore } from '@/stores/authStore.js';
 import { userStore } from '@/stores/userStore.js';
 import { ACTIVATION_PRICE } from '@lib/config/app.js'
-import { zonesConfig } from '@lib/config/ads.config'
+import { monetagConfig, zonesConfig } from '@lib/config/ads.config'
 import "./Dashboard.css";
 
 const DASHBOARD_CARDS = [
@@ -59,7 +61,7 @@ const DASHBOARD_CARDS = [
     icon: "fa-layer-group",
     title: "Browse Past Questions",
     description: "Search and review thousands of free past exam questions by year, subject and topic.",
-    to: "/jamb-past-questions",
+    to: siteUrl('/jamb-past-questions'),
     color: "green",
   }
 ];
@@ -113,7 +115,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <MonetagController zoneConfig={zonesConfig.dashboard} />
+      <MonetagController zoneConfig={zonesConfig.dashboard} excludedRoutes={monetagConfig.excludedRoutes} />
 
       <div className="dash-page">
         {/* HEADER */}
@@ -188,7 +190,7 @@ export default function Dashboard() {
   
             <div className="dash-grid">
               {DASHBOARD_CARDS.map((card) => (
-                <Link
+                <SmartLink
                   key={card.title}
                   to={card.to}
                   className={`dash-card dash-card-${card.color}`}
@@ -198,7 +200,7 @@ export default function Dashboard() {
                   </div>
                   <h3>{card.title}</h3>
                   <p>{card.description}</p>
-                </Link>
+                </SmartLink>
               ))}
             </div>
           </div>

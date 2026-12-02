@@ -13,6 +13,9 @@
     "test:coverage": "vitest --coverage"
   },
   "dependencies": {
+    "@cbtpro/ads": "*",
+    "@cbtpro/api": "*",
+    "@cbtpro/data": "*",
     "@cbtpro/styles": "*",
     "@cbtpro/ui": "*",
     "@react-oauth/google": "^0.13.5",

@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback, useRef,  memo } from 'react';
 import { Link } from 'react-router';
 import { toast } from 'react-hot-toast';
-import { MarkdownContent } from '@/components/common/MarkdownContent';
+import { MarkdownContent } from '@cbtpro/ui';
 import { Image } from '@/components/common/Image';
-import { SUBJECTS_DATA } from '@lib/data/subjects';
-import { formatName } from '@lib/utils/formatName';
+import { SUBJECTS_DATA } from '@cbtpro/data';
+import { formatName } from '@cbtpro/data';
 import { getUserBookmarks, deleteBookmark } from '@lib/db/bookmarks';
 import { userStore } from '@/stores/userStore';
 import './Bookmark.css'

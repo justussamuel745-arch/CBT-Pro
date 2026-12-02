@@ -1,5 +1,5 @@
 import { openDB } from "./db";
-import { encrypt } from "@lib/utils/crypto.js";
+import { encrypt } from '@cbtpro/api';
 
 /*
   Save user information.

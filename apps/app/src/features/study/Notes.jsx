@@ -1,9 +1,9 @@
 import { useState, useMemo } from "react";
 import { useSearchParams, Link, Navigate } from "react-router";
 import './Notes.css';
-import { SUBJECTS_DATA } from '@lib/data/subjects';
+import { SUBJECTS_DATA } from '@cbtpro/data';
 import { getSubjectNotes } from '@lib/data/notes';
-import { formatName } from '@lib/utils/formatName';
+import { formatName } from '@cbtpro/data';
 
 export default function Notes() {
   const [searchParams] = useSearchParams();

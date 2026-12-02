@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { fetchSettings, fetchProfileImage } from '@lib/api/settingsApi.js';
 import { fetchHistory } from '@lib/api/historyApi.js';
-import { decrypt, encrypt } from '@lib/utils/crypto.js';
+import { decrypt, encrypt } from '@cbtpro/api';
 import { saveQuestions } from '@lib/db/questions.js';
 import { saveUser, saveCurrentUser, getUser } from '@lib/db/users.js';
 import { saveHistory, clearHistory, getHistory } from '@lib/db/history.js';

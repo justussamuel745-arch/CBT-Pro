@@ -1,15 +1,15 @@
 import { useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { useOfflineNotifier } from './hooks/useOfflineNotifier';
-import { Loading } from './components/feedback/Loading';
+import { Loading } from '@cbtpro/ui';
 import { submitLocalHistory } from '@/services/historyService';
 import { init } from '@/services/appInit';
 import { authStore } from './stores/authStore';
 import { useExamDataSync } from './hooks/useExamDataSync';
-import { useAutoThemeColor } from './hooks/useAutoThemeColor';
+import { useAutoThemeColor } from '@cbtpro/ui';
 import PWAUpdateToast from './components/feedback/PWAUpdateToast';
 import AppRouter from './routes/AppRouter';
-import '@/styles/layout.css';
+import '@cbtpro/styles/layout.css';
 
 function App() {
   // listen for when upcomings exams changes and update the changes in indexedDB

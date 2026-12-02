@@ -5,7 +5,7 @@ import { BrowserRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import { NotificationProvider } from './context/NotificationContext';
 import { registerSW } from "virtual:pwa-register";
-import './styles/index.css'
+import '@cbtpro/styles/index.css'
 import App from './App.jsx'
 
 export const updateSW = registerSW({

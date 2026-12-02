@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { Message } from '@/components/feedback/Message';
 import { initializePayment } from '@lib/api/paymentApi';
-import { getErrorMessage } from '@lib/api/errors';
+import { getErrorMessage } from '@cbtpro/api';
 import { authStore } from '@/stores/authStore';
 import { ACTIVATION_PRICE } from '@lib/config/app.js'
 import './Payment.css';

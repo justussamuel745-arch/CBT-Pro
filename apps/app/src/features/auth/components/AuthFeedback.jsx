@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo, createContext, useContext } from 'react';
-import { Ic } from '@/components/common/Icons.jsx';
+import { Ic } from '@cbtpro/ui';
 import './AuthFeedback.css';
 
 /* Toasts, modal and inline alert shared by every auth screen. */

@@ -1,0 +1,56 @@
+.install-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.install-page-inner {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+.install-page-logo {
+  align-self: center;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.install-page h1 {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  margin: 0;
+}
+
+.install-page-lead {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.install-page-done {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.install-page-done i {
+  color: var(--primary);
+  margin-right: 0.4rem;
+}
+
+.install-page-skip {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}

@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { Link } from 'react-router';
 import { toast } from 'react-hot-toast';
 import { authStore } from '@/stores/authStore';
-import { describeError } from '@lib/api/errors';
+import { describeError } from '@cbtpro/api';
 import './ForgotPassword.css'
 
 export function ForgotPassword() {

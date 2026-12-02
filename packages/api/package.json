@@ -1,0 +1,14 @@
+{
+  "name": "@cbtpro/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "dependencies": {
+    "@cbtpro/data": "*",
+    "crypto-js": "^4.2.0"
+  }
+}

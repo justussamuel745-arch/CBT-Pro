@@ -7,7 +7,7 @@ import { ForgotPassword } from './ForgotPassword';
 
 const ResetPassword = lazy(() => import('./ResetPassword.jsx'));
 
-import { Loading } from '@/components/feedback/Loading.jsx';
+import { Loading } from '@cbtpro/ui';
 
 /* Landing + email pages share one toast provider, so a toast raised on one
    screen is never lost when the user moves to the other. */

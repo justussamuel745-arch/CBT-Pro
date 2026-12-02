@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { SUBJECTS_DATA } from '@lib/data/subjects';
-import { formatName } from '@lib/utils/formatName';
-import { hilltopConfig } from '@lib/config/ads.config.js';
+import { SUBJECTS_DATA } from '@cbtpro/data';
+import { formatName } from '@cbtpro/data';
 import { ModalStripe, ModalDialog, CSS } from '@/components/feedback/NotificationSystem';
 import { authStore } from '@/stores/authStore';
 import { practiceStore } from '@/stores/practiceStore';

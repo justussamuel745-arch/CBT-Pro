@@ -2,8 +2,8 @@ import { useState, memo } from 'react';
 import { toast } from 'react-hot-toast';
 import { passwordStrength } from '@lib/utils/passwordStrength';
 import { addPassword as saveNewPassword } from '@lib/api/settingsApi';
-import { describeError } from '@lib/api/errors';
-import { Ic } from '@/components/common/Icons';
+import { describeError } from '@cbtpro/api';
+import { Ic } from '@cbtpro/ui';
 import { ModalCentered } from '@/components/feedback/NotificationSystem';
 
 const PWD_MIN_LENGTH = 6;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Ic } from '@/components/common/Icons.jsx';
+import { Ic } from '@cbtpro/ui';
 import './AuthForm.css';
 
 /* Building blocks shared by the sign in and sign up forms. */

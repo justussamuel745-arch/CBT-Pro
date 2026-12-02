@@ -2,12 +2,12 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useSearchParams, useNavigate, Link, Navigate } from "react-router";
 import { ModalDialog, ModalCentered, CSS } from '@/components/feedback/NotificationSystem'
 import './Config.css';
-import { SUBJECTS_DATA } from '@lib/data/subjects';
-import { formatName } from '@lib/utils/formatName';
+import { SUBJECTS_DATA } from '@cbtpro/data';
+import { formatName } from '@cbtpro/data';
 import { authStore } from '@/stores/authStore';
 import { studyStore } from '@/stores/studyStore';
 import { downloadSubjectQuestions } from '@lib/api/questionsApi';
-import { getErrorMessage } from '@lib/api/errors';
+import { getErrorMessage } from '@cbtpro/api';
 import { saveQuestions } from '@lib/db/questions';
 import { saveAllImages } from '@lib/db/images';
 import { DOWNLOADED_SUBJECTS_KEY } from '@lib/config/app'

@@ -1,5 +1,5 @@
 import { request } from './request.js';
-import { decrypt } from '@lib/utils/crypto.js';
+import { decrypt } from '@cbtpro/api';
 
 const postJson = (path, payload) =>
   request.send(path, {

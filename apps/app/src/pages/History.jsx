@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo, memo } from 'react';
 import { Link } from 'react-router';
 import { formatTimeInSeconds } from '@lib/utils/formatTimeInSeconds';
 import { sortByClosestDate } from '@lib/utils/dateTimeOp';
-import { Loading } from '@/components/feedback/Loading';
+import { Loading } from '@cbtpro/ui';
 import { toast } from 'react-hot-toast';
 import { removeHistory } from '@lib/db/history';
 import { deleteHistoryEntry } from '@lib/api/historyApi';

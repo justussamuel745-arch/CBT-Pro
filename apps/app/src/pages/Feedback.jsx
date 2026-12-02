@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router';
 import { toast } from 'react-hot-toast';
 import { sendFeedback } from '@lib/api/supportApi';
-import { describeError } from '@lib/api/errors';
+import { describeError } from '@cbtpro/api';
 import './Feedback.css';
 
 export default function Feedback(){

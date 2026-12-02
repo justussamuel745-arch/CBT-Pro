@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { authStore } from './authStore';
 import { userStore } from './userStore';
 import { examStore } from './examStore';
-import { encrypt, decrypt } from '@lib/utils/crypto';
+import { encrypt, decrypt } from '@cbtpro/api';
 import { submitHistory } from '@/services/historyService';
 import { fetchExamQuestions, fetchFixedExamQuestions } from '@lib/api/questionsApi';
 import { saveQuestions, getRandomQuestions } from '@lib/db/questions';

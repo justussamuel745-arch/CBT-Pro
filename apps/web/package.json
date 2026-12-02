@@ -9,6 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@cbtpro/ads": "*",
+    "@cbtpro/api": "*",
+    "@cbtpro/data": "*",
     "@cbtpro/styles": "*",
     "@cbtpro/ui": "*",
     "react": "^18.3.1",

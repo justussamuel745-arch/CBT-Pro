@@ -1,5 +1,5 @@
 import { openDB } from "./db";
-import { encrypt, decrypt } from '@lib/utils/crypto.js';
+import { encrypt, decrypt } from '@cbtpro/api';
 import { shuffleArray } from '@lib/utils/shuffle.js';
 import { authStore } from '@/stores/authStore.js';
 

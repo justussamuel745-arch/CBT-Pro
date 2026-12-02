@@ -1,5 +1,5 @@
 import { submitHistoryEntry } from '@lib/api/historyApi.js';
-import { encrypt, decrypt } from '@lib/utils/crypto.js';
+import { encrypt, decrypt } from '@cbtpro/api';
 import { saveHistory } from '@lib/db/history.js';
 import { userStore } from '@/stores/userStore.js';
 import { examStore } from '@/stores/examStore.js';

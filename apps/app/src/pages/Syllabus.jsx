@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router';
 import { PDFViewer } from '@/components/common/PdfViewer';
-import { SUBJECTS_DATA } from '@lib/data/subjects';
-import { formatName } from '@lib/utils/formatName';
+import { SUBJECTS_DATA } from '@cbtpro/data';
+import { formatName } from '@cbtpro/data';
 import './Syllabus.css'
 
 const AVAILABLE_SYLLABUS = [

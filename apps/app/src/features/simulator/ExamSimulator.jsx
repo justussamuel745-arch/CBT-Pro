@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, memo, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router';
-import { MarkdownContent } from '@/components/common/MarkdownContent';
-import { formatName } from '@lib/utils/formatName.js';
+import { MarkdownContent } from '@cbtpro/ui';
+import { formatName } from '@cbtpro/data';
 import { Offline } from '@/components/feedback/Offline';
 import { LoadError } from '@/components/feedback/LoadError';
 import { Image } from '@/components/common/Image'

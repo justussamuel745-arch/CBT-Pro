@@ -4,9 +4,9 @@ import { toast } from 'react-hot-toast';
 import ScheduleSuccess from './ScheduleSuccess';
 import { scheduledExamStore } from '@/stores/scheduledExamStore';
 import { userStore } from '@/stores/userStore';
-import { SUBJECTS_DATA } from '@lib/data/subjects';
-import { formatName } from '@lib/utils/formatName';
-import { describeError } from '@lib/api/errors';
+import { SUBJECTS_DATA } from '@cbtpro/data';
+import { formatName } from '@cbtpro/data';
+import { describeError } from '@cbtpro/api';
 import { ModalDialog, CSS } from '@/components/feedback/NotificationSystem';
 import "./ScheduleExam.css";
 

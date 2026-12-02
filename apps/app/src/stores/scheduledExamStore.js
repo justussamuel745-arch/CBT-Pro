@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import * as examApi from '@lib/api/scheduledExamApi.js';
 import { fetchScheduledExamQuestions } from '@lib/api/questionsApi.js';
-import { getErrorMessage } from '@lib/api/errors.js';
+import { getErrorMessage } from '@cbtpro/api';
 import { userStore } from './userStore.js';
 import { examStore } from './examStore.js';
 import {

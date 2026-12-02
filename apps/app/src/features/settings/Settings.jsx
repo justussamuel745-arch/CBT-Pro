@@ -3,14 +3,14 @@ import { Link, useNavigate } from 'react-router';
 import { toast } from 'react-hot-toast';
 import { useNotifications } from '@/context/NotificationContext';
 import { ModalCentered, ModalDestruct, CSS } from '@/components/feedback/NotificationSystem';
-import { Ic } from '@/components/common/Icons'
+import { Ic } from '@cbtpro/ui'
 import { saveCurrentUser } from '@lib/db/users';
 import { deleteAllQuestions, saveQuestions } from '@lib/db/questions';
 import { clearImages } from '@lib/db/images';
-import { encrypt } from '@lib/utils/crypto';
+import { encrypt } from '@cbtpro/api';
 import { passwordStrength } from '@lib/utils/passwordStrength'
 import { updateProfile as saveProfile, changePassword, fetchProfileImage } from '@lib/api/settingsApi';
-import { describeError } from '@lib/api/errors';
+import { describeError } from '@cbtpro/api';
 import { authStore } from '@/stores/authStore';
 import { userStore } from '@/stores/userStore';
 import { Offline } from '@/components/feedback/Offline';

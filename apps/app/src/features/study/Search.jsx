@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useSearchParams, useNavigate} from 'react-router';
 import { toast } from 'react-hot-toast';
-import { MarkdownContent } from '@/components/common/MarkdownContent';
+import { MarkdownContent } from '@cbtpro/ui';
 import { searchQuestions } from '@lib/api/questionsApi';
 import { Image } from '@/components/common/Image';
-import { formatName } from '@lib/utils/formatName.js';
+import { formatName } from '@cbtpro/data';
 import { authStore } from '@/stores/authStore';
 import { saveQuestions } from '@lib/db/questions';
 import { saveAllImages } from '@lib/db/images';

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { GoogleButton } from '@/components/common/GoogleButton';
 import { useToast } from './AuthFeedback';
 import { useAuthSession } from '../hooks/useAuthSession';
-import { getErrorMessage } from '@lib/api/errors';
+import { getErrorMessage } from '@cbtpro/api';
 import { authStore } from '@/stores/authStore';
 
 function getGoogleAuthToast(error) {

@@ -1,8 +1,6 @@
-export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
-
-export const SITE_URL = 'https://www.cbtpro.site'
-
-export const ACTIVATION_PRICE = '1,500'
+/* App-only constants. Values both sites need (BACKEND_URL, ACTIVATION_PRICE)
+   live in @cbtpro/data and are re-exported here so existing imports keep working. */
+export { BACKEND_URL, ACTIVATION_PRICE } from '@cbtpro/data'
 
 export const DOWNLOADED_SUBJECTS_KEY = 'cbtpro_downloaded_subjects'
 

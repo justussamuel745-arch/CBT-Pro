@@ -1,0 +1,14 @@
+{
+  "name": "@cbtpro/ads",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-router": "^7.15.0"
+  }
+}

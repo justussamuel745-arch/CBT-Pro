@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Ic } from '@/components/common/Icons.jsx';
+import { Ic } from '@cbtpro/ui';
 import { EmailVerifyField } from '@/components/common/EmailVerifyField';
 import { AuthForm, AuthField, AuthSubmit, EMAIL_FIELD_CLASSES, EMAIL_FIELD_ICONS } from '../components/AuthForm';
 import { FormAlert, useAuthModal, useToast } from '../components/AuthFeedback';
 import { EMAIL_RE, PENDING_VERIFICATION_KEY } from '@/hooks/useEmailVerification';
 import { authStore } from '@/stores/authStore';
 import { passwordStrength } from '@lib/utils/passwordStrength';
-import { getFieldErrors } from '@lib/api/errors';
+import { getFieldErrors } from '@cbtpro/api';
 import { sendEmailCode, verifyEmailCode } from '@lib/api/authApi.js';
 import './SignupForm.css';
 

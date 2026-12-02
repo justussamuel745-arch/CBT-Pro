@@ -68,10 +68,8 @@ export const authStore = create(set => ({
   signup: (credentials) => authApi.signUp(credentials),
 
   logout: async () => {
-    await Promise.all([
-      authApi.signOut(),
-      deleteUser()
-    ])
+    await authApi.signOut(),
+    await deleteUser()
 
     userStore.setState({
       userId: null,

@@ -3,7 +3,7 @@ import { useSearchParams, Link, Navigate, useNavigate } from 'react-router';
 import { toast } from 'react-hot-toast';
 import { Message } from '@/components/feedback/Message';
 import { authStore } from '@/stores/authStore';
-import { describeError } from '@lib/api/errors';
+import { describeError } from '@cbtpro/api';
 import './ResetPassword.css';
 
 export default function ResetPassword() {

@@ -2,7 +2,7 @@ import { useMemo, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from 'react-hot-toast';
 import { fetchExam } from "@lib/api/scheduledExamApi";
-import { Loading } from "@/components/feedback/Loading";
+import { Loading } from '@cbtpro/ui';
 import { LoadError } from "@/components/feedback/LoadError";
 import { Offline } from "@/components/feedback/Offline";
 import { scheduledExamStore } from "@/stores/scheduledExamStore";

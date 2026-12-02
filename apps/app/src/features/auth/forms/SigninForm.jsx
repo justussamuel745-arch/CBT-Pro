@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Ic } from '@/components/common/Icons.jsx';
+import { Ic } from '@cbtpro/ui';
 import { AuthForm, AuthField, AuthSubmit } from '../components/AuthForm';
 import { FormAlert, useAuthModal, useToast } from '../components/AuthFeedback';
 import { useAuthSession } from '../hooks/useAuthSession';
 import { authStore } from '@/stores/authStore';
-import { getFieldErrors } from '@lib/api/errors';
+import { getFieldErrors } from '@cbtpro/api';
 import { EMAIL_RE } from '@/hooks/useEmailVerification';
 
 function validate(email, password) {

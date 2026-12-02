@@ -1,34 +1,8 @@
-import { useState, memo, useEffect } from 'react';
+import { memo } from 'react';
+import { QuestionImage } from '@cbtpro/ui';
 import { getImage } from '@lib/db/images';
-import './Image.css';
 
-
+/* App version of the shared question image: adds the offline (IndexedDB) fallback. */
 export const Image = memo(function Image({ imageUrl }) {
-  const [offlineImgUrl, setOfflineImageUrl] = useState('')
-  
-  useEffect(() => {
-    if (navigator.onLine) return
-    getImage(imageUrl).then((image) => {
-      setOfflineImageUrl(URL.createObjectURL(image.blob))
-    })
-  },[imageUrl, setOfflineImageUrl])
-  
-
-  if (!navigator.onLine) {
-    return (
-      <img
-        src={offlineImgUrl}
-        className="question-image"
-        alt="Question image"
-      /> 
-    )
-  }
-
-  return (
-    <img
-      src={imageUrl}
-      className="question-image"
-      alt="Question image"
-    />
-  )
+  return <QuestionImage imageUrl={imageUrl} getOfflineImage={getImage} />
 })

@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef, memo, useCallback, useMemo } from 'react'
 import { useNavigate, useSearchParams, Navigate } from 'react-router';
-import { MarkdownContent } from '@/components/common/MarkdownContent';
+import { MarkdownContent } from '@cbtpro/ui';
 import { fetchStudyQuestions } from '@lib/api/questionsApi';
-import { ApiError } from '@lib/api/errors';
-import { SUBJECTS_DATA } from '@lib/data/subjects'
+import { ApiError } from '@cbtpro/api';
+import { SUBJECTS_DATA } from '@cbtpro/data'
 import { Image } from '@/components/common/Image'
-import { formatName } from '@lib/utils/formatName.js';
+import { formatName } from '@cbtpro/data';
 import { ModalStripe, CSS } from '@/components/feedback/NotificationSystem';
 import { saveQuestions, loadQuestionsInBackground } from '@lib/db/questions';
 import { saveAllImages } from '@lib/db/images';

@@ -1,6 +1,6 @@
 import { request } from './request.js';
-import { decrypt } from '@lib/utils/crypto.js';
-import { describeError } from './errors.js';
+import { decrypt } from '@cbtpro/api';
+import { describeError } from '@cbtpro/api';
 
 /** Resolves `{ answer, creditsLeft }`. */
 export const explainQuestion = async ({ questionId, message }) => {

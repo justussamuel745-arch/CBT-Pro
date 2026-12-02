@@ -1,21 +1,16 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
+import { Loading, Invalid } from '@cbtpro/ui';
 import { ProtectRoutes } from './ProtectRoutes';
 import { ProtectExamRoutes } from './ProtectExamRoutes';
-import { Loading } from '@/components/feedback/Loading';
-import { Invalid } from '@/components/feedback/Invalid';
-import HomePage from '@pages/HomePage';
-import About  from '@pages/About';
-import HelpCenter  from '@pages/HelpCenter';
 import Feedback from '@pages/Feedback';
-import Legal from '@pages/Legal';
 import Payment from '@pages/Payment';
 import Bookmark  from '@pages/Bookmark';
 import History from '@pages/History';
 import Syllabus from '@pages/Syllabus';
 import Dashboard from '@pages/Dashboard';
+import Install from '@pages/Install';
 import Notifications  from '@pages/Notifications';
-import JambPastQuestions  from '@pages/JambPastQuestions';
 
 import Auth  from '@/features/auth/Auth';
 import ExamPlanners from '@/features/examPlanner/ExamPlanners';
@@ -24,32 +19,19 @@ import  Study from '@/features/study/Study';
 import Settings from '@/features/settings/Settings';
 import ExamSimulator from '@/features/simulator/ExamSimulator';
 import StudySimulator from '@/features/simulator/StudySimulator';
-import SubjectPastQuestions from '@/features/subjectPastQuestions/SubjectPastQuestions';
-import TopicPastQuestions from '@/features/subjectPastQuestions/TopicPastQuestions'
-import YearPastQuestions from '@/features/subjectPastQuestions/YearPastQuestions'
-import FilteredPastQuestions from '@/features/subjectPastQuestions/FilteredPastQuestions'
-import SharedQuestionPage from '@/features/subjectPastQuestions/SharedQuestionPage'
 
 const Delete = lazy(() => import('@/features/settings/Delete.jsx'));
 import { authStore } from '@/stores/authStore';
 
+/* The public pages (home, about, legal, help, past questions) now live on the
+   public site (www). Visitors who are not signed in are sent to the sign-in page. */
 function AppRouter() {
   const token = authStore(state => state.token)
   return (
     <Routes>
-      <Route index element={token ? <Dashboard /> : <HomePage />} />
+      <Route index element={token ? <Dashboard /> : <Navigate to="/auth" replace />} />
       <Route path="/auth/*" element={<Auth />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/legal" element={<Legal />} />
-      <Route path="/help" element={<HelpCenter />} />
-      <Route path="/jamb-past-questions" element={<JambPastQuestions />} />
-      <Route path="/jamb-past-questions/:slug" element={<SubjectPastQuestions />} />
-      <Route path="/jamb-past-questions/:slug/questions" element={<FilteredPastQuestions />} />
-      <Route path="/shared-question/:questionId/:subject" element={<SharedQuestionPage />} />
-      <Route path="/shared-question" element={<SharedQuestionPage />} />
-
-      <Route path="/jamb-past-questions/:slug/topic/:topicSlug" element={<TopicPastQuestions />} />
-      <Route path="/jamb-past-questions/:slug/year/:year" element={<YearPastQuestions />} />
+      <Route path="/install" element={<Install />} />
 
       <Route element={<ProtectRoutes />}>
         <Route path="/notifications" element={<Notifications />} />

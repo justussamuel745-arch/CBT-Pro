@@ -1,5 +1,5 @@
 import { useState, memo, useEffect } from 'react';
-import { MarkdownContent } from '@/components/common/MarkdownContent';
+import { MarkdownContent } from '@cbtpro/ui';
 import { AIStore } from '@/stores/AIStore';
 import { describeAiError } from '@lib/api/aiApi';
 

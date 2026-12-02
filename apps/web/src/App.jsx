@@ -1,9 +1,17 @@
-import { Routes, Route } from "react-router";
+import { useAutoThemeColor } from '@cbtpro/ui';
+import WebRouter from './routes/WebRouter';
+import { InstallPrompt } from './components/layouts/InstallPrompt';
+import '@cbtpro/styles/layout.css';
 
-export default function App() {
+function App() {
+  useAutoThemeColor()
+
   return (
-    <Routes>
-      <Route path="/" element={<h1>CBT Pro (www)</h1>} />
-    </Routes>
+    <>
+      <WebRouter />
+      <InstallPrompt />
+    </>
   );
 }
+
+export default App;

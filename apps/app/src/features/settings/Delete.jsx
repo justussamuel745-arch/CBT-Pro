@@ -5,7 +5,7 @@ import { toast } from 'react-hot-toast';
 import {  ModalDestruct, CSS } from '@/components/feedback/NotificationSystem';
 import { deleteUser } from '@lib/db/users';
 import { deleteAccount } from '@lib/api/settingsApi';
-import { describeError } from '@lib/api/errors';
+import { describeError } from '@cbtpro/api';
 import { authStore } from '@/stores/authStore';
 import { userStore } from '@/stores/userStore';
 import './Delete.css';
