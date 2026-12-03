@@ -103,3 +103,41 @@
   color: var(--primary);
 }
 
+/* ---------- MENU HEADER: logo + close button ----------
+   Self-contained so the drawer looks right on any site, without the app's Dashboard styles. */
+.dash-menu-logo {
+  font-weight: 900;
+  font-size: 1.3rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-left: 0.15rem;
+}
+
+.dash-menu-close {
+  background: var(--card);
+  border: 1px solid var(--border);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 1rem;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dash-menu-close:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-menu-close {
+    transition: none;
+  }
+}

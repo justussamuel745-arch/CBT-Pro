@@ -13,8 +13,8 @@ export const Menu = memo(function Menu({ menuOpen, setMenuOpen, sections = [], c
     <>
       <nav className={`dash-menu-panel${menuOpen ? ' show' : ''}`} aria-label="Menu">
         <div className="dash-menu-panel-header">
-          <div className="dash-logo">CBT Pro</div>
-          <button className="dash-icon-btn" aria-label="Close menu" onClick={close}>
+          <div className="dash-menu-logo">CBT Pro</div>
+          <button className="dash-menu-close" aria-label="Close menu" onClick={close}>
             <i className="fa-solid fa-xmark"></i>
           </button>
         </div>
