@@ -1,0 +1,91 @@
+/* =====================================
+   LEGAL PAGES (terms, privacy, disclaimer, contact)
+   Uses the shared page header and design tokens.
+====================================== */
+.legal-page .legal-container {
+  max-width: 56.25rem;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+.legal-page .last-updated {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.legal-page .content-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.legal-page .content-card h2 {
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+}
+
+.legal-page .content-card .highlight-box + section h2,
+.legal-page .content-card > section:first-child h2 {
+  margin-top: 0;
+}
+
+.legal-page .content-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+  color: var(--text);
+}
+
+.legal-page .content-card p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.legal-page .content-card ul {
+  margin: 0 0 1rem 1.5rem;
+  color: var(--text-muted);
+}
+
+.legal-page .content-card li {
+  margin-bottom: 0.5rem;
+}
+
+.legal-page .content-card a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.legal-page .highlight-box {
+  background: rgb(79 70 229 / 0.08);
+  border-left: 4px solid var(--primary);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin: 0 0 1.5rem;
+}
+
+.legal-page .highlight-box p {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Links to the other trust pages */
+.legal-page .legal-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.legal-page .legal-related a {
+  color: var(--primary);
+  font-weight: 600;
+}

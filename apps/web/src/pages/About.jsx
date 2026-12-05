@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Helmet } from 'react-helmet-async';
 import { Footer } from '@/components/layouts/Footer';
+import { SUPPORT_EMAIL } from '@lib/config/contactInfo'
 import './About.css';
 
 
@@ -15,7 +16,7 @@ export default function About(){
         />
         <link
           rel="canonical"
-          href="https://www.cbtpro.site/about"
+          href="/about"
         />
       </Helmet>
       
@@ -109,11 +110,11 @@ export default function About(){
               </div>
             </a>
     
-            <a href="mailto:teamcbtpro@gmail.com" className="about-contact-card">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="about-contact-card">
               <div className="about-contact-icon"><i className="fa-solid fa-envelope"></i></div>
               <div className="about-contact-info">
                 <h4>Email</h4>
-                <span>support@cbpro.com</span>
+                <span>support@cbpro.site</span>
               </div>
             </a>
     

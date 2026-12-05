@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { Helmet } from 'react-helmet-async';
-import { ACTIVATION_PRICE } from '@cbtpro/data'
+import { ACTIVATION_PRICE } from '@cbtpro/data';
+import { SUPPORT_EMAIL } from '@lib/config/contactInfo';
 import './HelpCenter.css';
 
 const categories = [
@@ -220,11 +221,11 @@ const categories = [
       },
       {
         q: "Where can I read the Privacy Policy?",
-        a: 'You can read the full Privacy Policy <a href="/legal?tab=privacy">here</a>.',
+        a: 'You can read the full Privacy Policy <a href="/privacy-policy">here</a>.',
       },
       {
         q: "Where can I read the Terms of Service?",
-        a: 'You can read the full Terms of Service <a href="/legal">here</a>.',
+        a: 'You can read the full Terms of Service <a href="/terms">here</a>.',
       },
     ],
   },
@@ -376,7 +377,7 @@ export default function HelpCenter() {
                 <p>Can't find what you're looking for? Send us a message and we'll get back to you.</p>
                 <a
                   className="help-mail-btn"
-                  href="mailto:teamcbtpro@gmail.com"
+                  href={`mailto:${SUPPORT_EMAIL}`}
                 >
                   <i className="fa-solid fa-envelope" /> Email Support
                 </a>

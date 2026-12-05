@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { Menu, SmartLink } from '@cbtpro/ui'
-import { appUrl } from '@cbtpro/data'
+import { appUrl, LEGAL_LINKS } from '@cbtpro/data'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { GUEST_PATH, PUBLIC_NAV_LINKS } from '@/lib/config/publicLinks'
 import './PublicNav.css'
@@ -15,11 +15,14 @@ const ACCOUNT_LINKS = [
 
 const DRAWER_SECTIONS = [
   { title: 'Explore', links: PUBLIC_NAV_LINKS },
+  { title: 'Support', links: LEGAL_LINKS },
   { title: 'Account', links: ACCOUNT_LINKS },
 ]
 
 /* Header for every public (crawlable) page. Small screens: menu icon left, logo centered,
-   auth actions right. Desktop: logo left, 3 main links centered, auth actions right. */
+   auth actions right. Desktop: logo left, 3 main links centered, auth actions right.
+   The legal pages (contact, privacy, terms, disclaimer) sit in the mobile drawer
+   and the footer. */
 export function PublicNav() {
   const { scrolled, progress } = useScrollProgress()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -32,18 +35,19 @@ export function PublicNav() {
         <div className="nav-container">
           <div className="nav-content">
             <div>
-            <button
-              type="button"
-              className="public-nav-burger"
-              aria-label="Open menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen(true)}
-            >
-              <i className="fa-solid fa-bars"></i>
-            </button>
+              <button
+                type="button"
+                className="public-nav-burger"
+                aria-label="Open menu"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen(true)}
+              >
+                <i className="fa-solid fa-bars"></i>
+              </button>
 
-            <Link to="/" className="logo">CBT Pro</Link>
+              <Link to="/" className="logo">CBT Pro</Link>
             </div>
+
             <div className="public-nav-links">
               {PUBLIC_NAV_LINKS.map((link) => (
                 <NavLink key={link.to} to={link.to} className="public-nav-link">

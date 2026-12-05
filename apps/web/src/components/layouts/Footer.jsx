@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { SmartLink } from '@cbtpro/ui';
-import { appUrl } from '@cbtpro/data';
+import { appUrl, LEGAL_LINKS } from '@cbtpro/data';
 import './Footer.css'
 
 export function Footer() {
@@ -38,10 +38,12 @@ export function Footer() {
           </div>
           <div>
             <h4>Support</h4>
+            {
+              LEGAL_LINKS.map(link => (
+                <Link key={link.to} to={link.to}>{link.label}</Link>
+              ))
+            }
             <Link to="/help">Help Center</Link>
-            <a href="mailto:teamcbtpro@gmail.com">Contact Us</a>
-            <a href="https://whatsapp.com/channel/0029VbDzc251t90cb6wxTq0f">WhatsApp Group</a>
-            <Link to="/legal">Terms &amp; Privacy</Link>
           </div>
         </div>
         <div className="footer-bottom">

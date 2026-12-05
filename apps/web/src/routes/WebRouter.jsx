@@ -3,7 +3,9 @@ import { Invalid } from '@cbtpro/ui';
 import HomePage from '@pages/HomePage';
 import About  from '@pages/About';
 import HelpCenter  from '@pages/HelpCenter';
-import Legal from '@pages/Legal';
+import Terms from '@pages/Terms';
+import PrivacyPolicy from '@pages/PrivacyPolicy';
+import Disclaimer from '@pages/Disclaimer';
 import JambPastQuestions  from '@pages/JambPastQuestions';
 import SubjectPastQuestions from '@/features/subjectPastQuestions/SubjectPastQuestions';
 import TopicPastQuestions from '@/features/subjectPastQuestions/TopicPastQuestions'
@@ -16,8 +18,10 @@ function WebRouter() {
     <Routes>
       <Route index element={<HomePage />} />
       <Route path="/about" element={<About />} />
-      <Route path="/legal" element={<Legal />} />
       <Route path="/help" element={<HelpCenter />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/disclaimer" element={<Disclaimer />} />
       <Route path="/jamb-past-questions" element={<JambPastQuestions />} />
       <Route path="/jamb-past-questions/:slug" element={<SubjectPastQuestions />} />
       <Route path="/jamb-past-questions/:slug/questions" element={<FilteredPastQuestions />} />
