@@ -1,0 +1,22 @@
+/* Header for public app pages. Base nav, logo and button styles come from @cbtpro/styles. */
+.ppage-nav .nav-content {
+  flex-wrap: nowrap;
+  padding: 0.75rem 0;
+}
+
+.ppage-nav .logo {
+  text-decoration: none;
+}
+
+.ppage-nav .nav-right .btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* The second button is hidden on the smallest screens so the header never wraps. */
+@media (max-width: 30em) {
+  .ppage-nav-link {
+    display: none;
+  }
+}

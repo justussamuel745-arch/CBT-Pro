@@ -5,7 +5,8 @@ Code used by BOTH `apps/app` and `apps/web`. Anything used by only one site stay
 ```
 packages/
   styles/  @cbtpro/styles   design tokens, base reset, shared layout CSS
-  data/    @cbtpro/data     site/app URLs, BACKEND_URL, ACTIVATION_PRICE, subjects (+images), formatName
+  data/    @cbtpro/data     site/app URLs, BACKEND_URL, ACTIVATION_PRICE, subjects (+images), formatName,
+                            subjectSlug / findSubjectBySlug, hasPdfSyllabus, LEGAL_LINKS
   api/     @cbtpro/api      ApiError, handleResponse, publicRequest, encrypt/decrypt
   ads/     @cbtpro/ads      Monetag only: MonetagController, loader, isCrawler, master ad switch
   ui/      @cbtpro/ui       shared React code, grouped by function

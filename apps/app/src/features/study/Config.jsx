@@ -3,7 +3,7 @@ import { useSearchParams, useNavigate, Link, Navigate } from "react-router";
 import { ModalDialog, ModalCentered, CSS } from '@/components/feedback/NotificationSystem'
 import './Config.css';
 import { SUBJECTS_DATA } from '@cbtpro/data';
-import { formatName } from '@cbtpro/data';
+import { formatName, subjectSlug } from '@cbtpro/data';
 import { authStore } from '@/stores/authStore';
 import { studyStore } from '@/stores/studyStore';
 import { downloadSubjectQuestions } from '@lib/api/questionsApi';
@@ -327,7 +327,7 @@ export default function Config() {
     },
     subject.studyMaterial?.syllabus && {
       key: 'syllabus',
-      to: `/syllabus?subject=${subject.name.toLowerCase()}`,
+      to: `/syllabus/${subjectSlug(subject.name)}`,
       icon: 'fa-book-open',
       title: 'Syllabus',
       desc: 'JAMB topics & outline'

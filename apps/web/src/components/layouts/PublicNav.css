@@ -93,8 +93,9 @@
   background: var(--primary-light);
 }
 
-/* Desktop: [ logo ] [ links centered ] [actions], no menu icon */
-@media (min-width: 48em) {
+/* Desktop: [ logo ] [ links centered ] [actions], no menu icon.
+   Starts at 64em so the five links never crowd the header on tablets (they use the menu icon). */
+@media (min-width: 64em) {
   .public-nav .nav-content {
     grid-template-areas: 'logo links actions';
     gap: 1rem;

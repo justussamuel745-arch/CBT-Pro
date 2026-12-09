@@ -1,113 +1,57 @@
-import { useState, useRef, useEffect } from 'react';
-import { useSearchParams, Link } from 'react-router';
-import { PDFViewer } from '@/components/common/PdfViewer';
-import { SUBJECTS_DATA } from '@cbtpro/data';
-import { formatName } from '@cbtpro/data';
+import { Link, Navigate, useSearchParams } from 'react-router';
+import { Helmet } from 'react-helmet-async';
+import { SUBJECTS_DATA, formatName, subjectSlug, hasPdfSyllabus } from '@cbtpro/data';
+import { PublicPageHeader } from '@/components/layouts/PublicPageHeader';
+import { getSyllabus } from '@lib/data/syllabus';
 import './Syllabus.css'
 
-const AVAILABLE_SYLLABUS = [
-  "agriculture",
-  "arabic",
-  "biology",
-  "chemistry",
-  "computer",
-  "crk",
-  "economics",
-  "english",
-  "french",
-  "geography",
-  "government",
-  "literature",
-  "mathematics",
-  "physicalhealth",
-  "physics",
-  "accounting",
-  "commerce"
-];
+const hasSyllabus = (subject) =>
+  subject.id !== 'LEKKI001' && (hasPdfSyllabus(subject) || Boolean(getSyllabus(subjectSlug(subject.name))));
 
-
+/* /syllabus: the list of subjects. Each card opens /syllabus/:subject.
+   Old links of the form /syllabus?subject=physics are sent to the new address. */
 export default function Syllabus() {
   const [searchParams] = useSearchParams();
-  const [modalTitle, setModalTitle] = useState(null)
-  const [modalActive, setModalActive] = useState(false)
-  const syllabusFrameRef = useRef(null)
-  
-  const subject = searchParams.get('subject')
-  
-  useEffect(() => {
-    return () => document.body.style.overflow = 'auto';
-  },[])
-  
-  function viewSyllabus(subName){
-    setModalTitle([formatName(subName), subName])
-    document.body.style.overflow = 'hidden';
-    setModalActive(true)
+  const legacySubject = searchParams.get('subject');
+
+  if (legacySubject) {
+    const match = SUBJECTS_DATA.find(
+      (s) => s.id !== 'LEKKI001' && s.name.toLowerCase() === legacySubject.toLowerCase()
+    );
+    return <Navigate to={match ? `/syllabus/${subjectSlug(match.name)}` : '/syllabus'} replace />;
   }
-  
-  function closeSyllabus(){
-    setModalActive(false)
-    if (syllabusFrameRef.current) {
-      syllabusFrameRef.current.src = ''
-    }
-    document.body.style.overflow = 'auto'
-  }
-  
-  function toSentenceCase(word){
-    return word.split('')[0].toUpperCase() + word.slice(1).toLowerCase()
-  }
-  
-  if (subject){
-    if (AVAILABLE_SYLLABUS.includes(subject)){
-      return <PDFViewer fileUrl={`/syllabus/${toSentenceCase(subject)}.pdf`} />
-    } else {
-      return <h2>Currently Not Available</h2>
-    }
-  }
-  
+
   return (
     <>
-      <title>CBT Pro - Syllabus</title>
+      <Helmet>
+        <title>JAMB Syllabus | CBT Pro</title>
+        <meta
+          name="description"
+          content="Browse the JAMB UTME syllabus for each subject, with the topics and objectives you can be tested on."
+        />
+      </Helmet>
 
-      <nav>
-        <div className="nav-container">
-          <div className="nav-content">
-            <Link to="/" className="logo">CBT Pro</Link>
-            <div className="nav-right"></div>
-          </div>
-        </div>
-      </nav>
+      <PublicPageHeader />
 
       <div className="syllabus-wrapper">
         <div className="syllabus-header">
           <h1 className="syllabus-title">JAMB Syllabus</h1>
-          <p className="syllabus-subtitle">Tap any subject to view PDF syllabus</p>
+          <p className="syllabus-subtitle">Tap any subject to see its syllabus</p>
         </div>
 
         <div className="syllabus-grid">
-          {
-            SUBJECTS_DATA.filter(sub => AVAILABLE_SYLLABUS.includes(sub.name.toLowerCase())).map(subject => 
-              (
-                <div className="syllabus-card" key={subject.id}>
-                  <div className="syllabus-card-icon subject-logo" dangerouslySetInnerHTML={{__html: subject.icon}}/>
-                  <h3 className="syllabus-card-title">{formatName(subject.name)}</h3>
-                  <p className="syllabus-card-desc">{[...subject.topics].splice(0, 2).join(', ').slice(0, 30)}...</p>
-                  <button className="syllabus-btn" onClick={() => viewSyllabus(subject.name)}>
-                    View Syllabus →
-                  </button>
-                </div>
-              )
-            )
-          }
-        </div>
-      </div>
-
-      <div className={`syllabus-modal ${modalActive && 'syllabus-active'}`}>
-        <div className="syllabus-modal-content">
-          <div className="syllabus-modal-header">
-            <h3 className="syllabus-modal-title">{Array.isArray(modalTitle) && modalTitle[0]} Syllabus</h3>
-            <button className="syllabus-modal-close" onClick={closeSyllabus}>×</button>
-          </div>
-          <PDFViewer fileUrl={`/syllabus/${Array.isArray(modalTitle) && toSentenceCase(modalTitle[1])}.pdf`} />
+          {SUBJECTS_DATA.filter(hasSyllabus).map((subject) => {
+            const slug = subjectSlug(subject.name);
+            return (
+              <Link className="syllabus-card" key={subject.id} to={`/syllabus/${slug}`}>
+                {getSyllabus(slug) && <span className="syllabus-badge">Full syllabus</span>}
+                <div className="syllabus-card-icon subject-logo" dangerouslySetInnerHTML={{ __html: subject.icon }} />
+                <h3 className="syllabus-card-title">{formatName(subject.name)}</h3>
+                <p className="syllabus-card-desc">{[...subject.topics].splice(0, 2).join(', ').slice(0, 30)}...</p>
+                <span className="syllabus-btn">View Syllabus →</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </>

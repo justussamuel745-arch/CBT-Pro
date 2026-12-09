@@ -1,0 +1,434 @@
+/* =====================================
+   NOVEL TEMPLATE
+   Uses design tokens only, so it follows light and dark mode.
+====================================== */
+
+/* ---------- Hero ---------- */
+.nov-hero {
+  background: var(--gradient-hero);
+  color: #fff;
+  padding: clamp(2rem, 6vw, 3.5rem) 0;
+}
+
+.nov-hero .breadcrumb,
+.nov-hero .breadcrumb a {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.nov-hero-eyebrow {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.nov-hero h1 {
+  margin: 0.25rem 0;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.nov-hero-author {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgb(255 255 255 / 0.9);
+}
+
+.nov-hero-tagline {
+  max-width: 38rem;
+  margin: 0.75rem 0 1.5rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.nov-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nov-hero-actions .btn-hero {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* ---------- Layout: contents + reading column ---------- */
+.nov-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.nov-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nov-contents {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.nov-contents.is-open {
+  display: flex;
+}
+
+.nov-contents-title {
+  padding: 0.25rem 0.5rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nov-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nov-item small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+a.nov-item:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.nov-item.is-active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.nov-item.is-soon {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.nov-item em {
+  flex-shrink: 0;
+  padding: 0.1rem 0.5rem;
+  border-radius: 62.4375rem;
+  border: 0.0625rem solid var(--border);
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ---------- Reading column ---------- */
+.nov-content {
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  scroll-margin-top: 5rem;
+}
+
+.nov-content h2 {
+  margin: 2rem 0 1rem;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.nov-content > h2:first-child {
+  margin-top: 0;
+}
+
+.nov-eyebrow {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.nov-content h3 {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.nov-p {
+  max-width: 46rem;
+  margin-bottom: 1.1rem;
+  font-size: 1.03rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+.nov-p strong {
+  color: var(--text);
+}
+
+/* ---------- Overview ---------- */
+.nov-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.nov-facts div {
+  padding: 0.9rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.nov-facts dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nov-facts dd {
+  margin: 0.2rem 0 0;
+  font-weight: 700;
+}
+
+.nov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.nov-theme {
+  padding: 1.1rem 1.25rem;
+  border: 0.0625rem solid var(--border);
+  border-left: 0.25rem solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.nov-theme h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.02rem;
+}
+
+.nov-theme p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.nov-tips {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.nov-tips strong {
+  color: var(--text);
+}
+
+.nov-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+}
+
+.nov-cta p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---------- Characters ---------- */
+.nov-group {
+  margin-top: 2rem;
+}
+
+.nov-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.125rem solid var(--primary);
+}
+
+.nov-group-title span {
+  padding: 0.05rem 0.55rem;
+  border-radius: 62.4375rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.nov-chars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.nov-char {
+  padding: 1rem 1.15rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.nov-char.is-wide {
+  grid-column: 1 / -1;
+}
+
+.nov-char h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.nov-char .nov-p {
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.nov-char .nov-p:last-child {
+  margin-bottom: 0;
+}
+
+.nov-symbols {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nov-symbols li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.nov-symbols span {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ---------- Final note and takeaways ---------- */
+.nov-note,
+.nov-takeaways {
+  margin-top: 2rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  border-left: 0.25rem solid var(--primary);
+}
+
+.nov-note h3,
+.nov-takeaways h3 {
+  margin-top: 0;
+}
+
+.nov-note .nov-p:last-child {
+  margin-bottom: 0;
+}
+
+.nov-takeaways ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* ---------- Chapter body ---------- */
+.nov-section:first-of-type h3 {
+  margin-top: 0;
+}
+
+/* ---------- Previous / next ---------- */
+.nov-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 0.0625rem solid var(--border);
+}
+
+/* ---------- Larger screens: contents stay beside the text ---------- */
+@media (min-width: 64em) {
+  .nov-layout {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .nov-toggle {
+    display: none;
+  }
+
+  .nov-contents {
+    display: flex;
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
+  }
+}

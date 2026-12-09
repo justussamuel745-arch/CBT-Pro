@@ -1,12 +1,10 @@
-import { SUBJECTS_DATA } from '@cbtpro/data'
-import { formatName } from '@cbtpro/data'
-import { ACTIVATION_PRICE } from '@cbtpro/data'
+import { SUBJECTS_DATA, formatName, ACTIVATION_PRICE, subjectSlug } from '@cbtpro/data'
 
 /* ---------- Subjects (built from your real subject data) ---------- */
 
-// Same slug rule as SUBJECTS in homeContent.js, so Home and this page link to the same URLs.
-export const subjectSlug = (name) =>
-  name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+// The slug rule now lives in @cbtpro/data, so the app's /syllabus/:subject pages use the same slugs.
+// Re-exported here so existing imports of subjectSlug from this file keep working.
+export { subjectSlug }
 
 // subjects.js stores the image as an <img> HTML string; pull out the src so we can add alt text.
 const iconSrc = (html) => (typeof html === 'string' ? html.match(/src="([^"]+)"/)?.[1] : null) ?? null

@@ -8,6 +8,7 @@ import Payment from '@pages/Payment';
 import Bookmark  from '@pages/Bookmark';
 import History from '@pages/History';
 import Syllabus from '@pages/Syllabus';
+import SyllabusSubject from '@pages/SyllabusSubject';
 import Dashboard from '@pages/Dashboard';
 import Install from '@pages/Install';
 import Notifications  from '@pages/Notifications';
@@ -21,6 +22,7 @@ import ExamSimulator from '@/features/simulator/ExamSimulator';
 import StudySimulator from '@/features/simulator/StudySimulator';
 
 const Delete = lazy(() => import('@/features/settings/Delete.jsx'));
+const Novel = lazy(() => import('@pages/Novel'));
 import { authStore } from '@/stores/authStore';
 
 /* The public pages (home, about, legal, help, past questions) now live on the
@@ -32,6 +34,18 @@ function AppRouter() {
       <Route index element={token ? <Dashboard /> : <Navigate to="/auth" replace />} />
       <Route path="/auth/*" element={<Auth />} />
       <Route path="/install" element={<Install />} />
+
+      {/* Open to everyone, so the public site can link to them */}
+      <Route path="/syllabus" element={<Syllabus />} />
+      <Route path="/syllabus/:subject" element={<SyllabusSubject />} />
+      <Route
+        path="/novel/:novel"
+        element={
+          <Suspense fallback={<Loading />}>
+            <Novel />
+          </Suspense>
+        }
+      />
 
       <Route element={<ProtectRoutes />}>
         <Route path="/notifications" element={<Notifications />} />
@@ -47,7 +61,6 @@ function AppRouter() {
         <Route element={<ProtectExamRoutes />}>
           <Route path="/simulator" element={<ExamSimulator />} />
         </Route>
-        <Route path="/syllabus" element={<Syllabus />} />
         <Route
           path="/delete"
           element={

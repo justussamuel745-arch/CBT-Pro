@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { Footer } from '@/components/layouts/Footer'
 import { PublicNav } from '@/components/layouts/PublicNav'
-import { Invalid } from '@cbtpro/ui'
+import { Invalid, SmartLink } from '@cbtpro/ui'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeader } from '@/components/common/SectionHeader'
 import { FaqList } from '@/components/common/FaqList'
@@ -16,6 +16,7 @@ import { GUEST_PATH } from '@/lib/config/publicLinks';
 import { hilltopConfig } from '@lib/config/ads.config'
 import { PracticeConfigForm } from './components/PracticeConfigForm';
 import { CTACard } from './components/CTACard';
+import { StudyGuide } from './components/StudyGuide';
 import {
   TIP_ICONS, getSubjectPage, getTopicLinks, getYearLinks, subjectPath,
 } from './utils/subjectPage'
@@ -107,6 +108,14 @@ function SubjectPage({ subject }) {
               <span className="stat-label">Years covered</span>
             </div>
           </div>
+
+          {subject.syllabusUrl && (
+            <div className="pq-hero-links">
+              <SmartLink to={subject.syllabusUrl} className="btn btn-outline">
+                <i className="fa-solid fa-list-check" aria-hidden="true"></i> View the {name} syllabus
+              </SmartLink>
+            </div>
+          )}
         </div>
       </header>
 
@@ -148,6 +157,16 @@ function SubjectPage({ subject }) {
           </ul>
         </section>
 
+        {subject.guide.sections.length > 0 && (
+          <section className="home-section container" id="study-guide">
+            <SectionHeader
+              title={`${name} study guide for JAMB`}
+              sub="How the paper is built, how to work through the syllabus, and how to use past questions."
+            />
+            <StudyGuide guide={subject.guide} />
+          </section>
+        )}
+
         <section className="home-section container" id="tips">
           <div className="trust-copy tips-copy">
             <SectionHeader title={`Tips for ${name} in JAMB`} left />
@@ -162,6 +181,22 @@ function SubjectPage({ subject }) {
             ))}
           </div>
         </section>
+
+        {subject.syllabusUrl && (
+          <section className="home-section container" id="syllabus">
+            <Reveal className="sp-syllabus-card">
+              <span className="sp-syllabus-icon"><i className="fa-solid fa-list-check" aria-hidden="true"></i></span>
+              <div className="sp-syllabus-text">
+                <h2>{name} syllabus</h2>
+                <p>
+                  See every topic JAMB can test in {name}, with the contents of each topic and what you
+                  should be able to do, taken from the official syllabus.
+                </p>
+              </div>
+              <SmartLink to={subject.syllabusUrl} className="btn btn-primary">View {name} syllabus</SmartLink>
+            </Reveal>
+          </section>
+        )}
 
         {/* 4. TOPIC AND YEAR LISTS */}
         <section className="home-section container" id="topics">

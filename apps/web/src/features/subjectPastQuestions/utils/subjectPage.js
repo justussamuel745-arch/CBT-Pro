@@ -1,7 +1,8 @@
-import { SUBJECTS_DATA } from '@cbtpro/data'
+import { SUBJECTS_DATA, appUrl, hasPdfSyllabus } from '@cbtpro/data'
 import { SUBJECT_LIST, subjectSlug } from '@/lib/data/pastQuestionsContent'
 import { GUEST_PATH } from '@/lib/config/publicLinks'
 import { SUBJECT_CONTENT, buildFallbackContent } from '../data/subjectContent'
+import { SUBJECT_GUIDES } from '../data/subjectGuides'
 
 /* ---------- Clean URLs (single place to change them later) ---------- */
 
@@ -83,6 +84,35 @@ function buildFaqs({ name, slug, total, topicCount, firstYear, lastYear }) {
   ]
 }
 
+/* ---------- Study guide and syllabus links ---------- */
+
+// The syllabus page lives on the app (open to everyone): app.cbtpro.site/syllabus/:subject
+export const syllabusUrl = (slug) => appUrl(`/syllabus/${slug}`)
+
+// Study notes for the novel, also on the app
+export const NOVEL_URL = appUrl('/novel/the-lekki-headmaster')
+
+// Turns the placeholders in subjectGuides.js (SYLLABUS, NOVEL, TOPICS) into real links
+function resolveGuideLink(resource, slug) {
+  switch (resource.href) {
+    case 'SYLLABUS': return { label: resource.label, to: syllabusUrl(slug) }
+    case 'NOVEL': return { label: resource.label, to: NOVEL_URL }
+    case 'TOPICS': return { label: resource.label, to: '#topics' }
+    default: return { label: resource.label, to: resource.href }
+  }
+}
+
+function buildGuide(slug, hasSyllabus) {
+  const guide = SUBJECT_GUIDES[slug]
+  if (!guide) return { sections: [], links: [] }
+
+  const links = guide.resources
+    // a syllabus link is only shown for subjects that have a syllabus page
+    .filter((resource) => resource.href !== 'SYLLABUS' || hasSyllabus)
+    .map((resource) => resolveGuideLink(resource, slug))
+  return { sections: guide.sections, links }
+}
+
 /* ---------- Public API ---------- */
 
 export function getSubjectPage(slug) {
@@ -96,6 +126,7 @@ export function getSubjectPage(slug) {
   const firstYear = sortedYears.length ? String(sortedYears[sortedYears.length - 1]) : ''
   const lastYear = sortedYears.length ? String(sortedYears[0]) : ''
   const content = SUBJECT_CONTENT[slug] ?? buildFallbackContent(item.name)
+  const hasSyllabus = hasPdfSyllabus(raw)
 
   const subject = {
     ...item,
@@ -120,6 +151,8 @@ export function getSubjectPage(slug) {
     tests: content.tests,
     tips: content.tips,
     samples: content.samples,
+    guide: buildGuide(slug, hasSyllabus),
+    syllabusUrl: hasSyllabus ? syllabusUrl(slug) : null,
     faqs: buildFaqs(subject),
   }
 }

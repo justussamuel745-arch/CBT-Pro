@@ -1,4 +1,6 @@
 export * from './config/site.js'
 export * from './subjects/subjects.js'
 export * from './subjects/formatName.js'
+export * from './subjects/subjectSlug.js'
+export * from './subjects/syllabusAvailability.js'
 export * from './content/legalLinks.js'

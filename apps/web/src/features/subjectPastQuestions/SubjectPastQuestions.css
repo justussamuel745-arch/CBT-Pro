@@ -32,6 +32,145 @@
   color: var(--success);
 }
 
+/* ---------- HERO SYLLABUS LINK ---------- */
+.pq-hero-links {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+/* ---------- STUDY GUIDE ---------- */
+.sp-guide {
+  max-width: 50rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sp-guide-section {
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  background: var(--card);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sp-guide-section h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.sp-guide-section p {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.sp-guide-section p:last-child {
+  margin-bottom: 0;
+}
+
+.sp-guide-steps,
+.sp-guide-points {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-guide-steps li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg);
+  border-left: 0.25rem solid var(--primary);
+  border-radius: 0.5rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.sp-guide-steps strong {
+  color: var(--primary);
+}
+
+.sp-guide-points li {
+  position: relative;
+  padding-left: 1.6rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.sp-guide-points li::before {
+  content: '';
+  position: absolute;
+  left: 0.2rem;
+  top: 0.6rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.sp-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-guide-links a {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.sp-guide-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- SYLLABUS CARD ---------- */
+.sp-syllabus-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  background: var(--card);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sp-syllabus-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.sp-syllabus-text h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.sp-syllabus-text p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
 /* ---------- TOPIC AND YEAR LISTS ---------- */
 .sp-topic-groups {
   display: grid;
@@ -77,6 +216,19 @@
 
 /* ---------- RESPONSIVE ---------- */
 @media (min-width: 48em) {
+  .sp-syllabus-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .sp-syllabus-text {
+    flex: 1;
+  }
+
+  .sp-syllabus-card .btn {
+    flex-shrink: 0;
+  }
+
   .sp-topic-groups {
     grid-template-columns: repeat(2, 1fr);
   }

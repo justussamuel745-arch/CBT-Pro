@@ -1,4 +1,4 @@
-/* Syllabus Page */
+/* Syllabus list page. The per-subject page styles live in components/syllabus/SyllabusTemplate.css. */
 .syllabus-wrapper {
   width: 100%;
   margin: 3rem auto;
@@ -31,25 +31,32 @@
   gap: 1.5rem;
 }
 
-/* Animated Card */
+/* Animated card (the whole card is a link to /syllabus/:subject) */
 .syllabus-card {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 2rem 1.5rem;
   box-shadow: var(--shadow);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
   animation: syllabus-fadeIn 0.5s ease-out backwards;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  color: inherit;
+  text-decoration: none;
 }
 
 .syllabus-card:hover {
   transform: translateY(-8px);
   box-shadow: var(--shadow-lg);
   border-color: var(--primary);
+}
+
+.syllabus-card:focus-visible {
+  outline: 0.15rem solid var(--primary);
+  outline-offset: 0.15rem;
 }
 
 .syllabus-card-icon {
@@ -80,16 +87,25 @@
   flex: 1;
 }
 
+.syllabus-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 62.4375rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 .syllabus-btn {
   background: var(--gradient);
   color: white;
-  border: none;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-sm);
   font-weight: 600;
-  font-family: inherit;
   font-size: 0.95rem;
-  cursor: pointer;
   transition: all 0.2s;
   display: flex;
   align-items: center;
@@ -97,78 +113,8 @@
   gap: 0.5rem;
 }
 
-.syllabus-btn:hover {
-  transform: translateY(-2px);
+.syllabus-card:hover .syllabus-btn {
   box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
-}
-
-/* PDF Modal */
-.syllabus-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(8px);
-  z-index: 1000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  animation: syllabus-fadeIn 0.3s;
-}
-
-.syllabus-modal.syllabus-active {
-  display: flex;
-}
-
-.syllabus-modal-content {
-  background: var(--card);
-  border-radius: var(--radius);
-  width: 100%;
-  max-width: 900px;
-  height: 90vh;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-lg);
-  animation: syllabus-slideUp 0.3s;
-}
-
-.syllabus-modal-header {
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.syllabus-modal-title {
-  font-weight: 800;
-  font-size: 1.25rem;
-}
-
-.syllabus-modal-close {
-  background: var(--bg);
-  border: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 1.5rem;
-  color: var(--text-muted);
-  transition: all 0.2s;
-}
-
-.syllabus-modal-close:hover {
-  background: var(--danger);
-  color: white;
-}
-
-.syllabus-pdf-frame {
-  flex: 1;
-  border: none;
-  border-radius: 0 0 var(--radius) var(--radius);
 }
 
 @keyframes syllabus-fadeIn {
@@ -182,25 +128,12 @@
   }
 }
 
-@keyframes syllabus-slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 768px) {
- .syllabus-title {
+  .syllabus-title {
     font-size: 1.8rem;
   }
- .syllabus-grid {
+
+  .syllabus-grid {
     grid-template-columns: 1fr;
-  }
- .syllabus-modal-content {
-    height: 90vh;
   }
 }
