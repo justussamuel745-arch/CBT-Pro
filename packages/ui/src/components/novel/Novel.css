@@ -1,0 +1,714 @@
+/* =====================================
+   NOVEL PAGES
+   Only design tokens are used for colour, so every part follows light and dark mode.
+   Phones first: a sticky "Now reading" bar that opens the contents. From 64em: a sticky side list.
+   The sticky offset is the height of the page header: set --sticky-top on a parent to change it.
+====================================== */
+.nov {
+  --nov-top: var(--sticky-top, 5rem);
+  color: var(--text);
+}
+
+/* ---------- Hero ---------- */
+.nov-hero-icon {
+  position: absolute;
+  right: clamp(1rem, 8vw, 7rem);
+  bottom: -1.5rem;
+  z-index: 0;
+  font-size: clamp(7rem, 22vw, 14rem);
+  color: rgb(255 255 255 / 0.08);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.nov-hero-author {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgb(255 255 255 / 0.92);
+}
+
+/* ---------- Shell: contents + reading column ---------- */
+.nov-shell {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+/* Phones: the contents bar sticks under the page header */
+.nov-nav {
+  position: sticky;
+  top: var(--nov-top);
+  z-index: 20;
+  margin: 0 calc(var(--container-pad) * -1) 1rem;
+  padding: 0.6rem var(--container-pad);
+  background: var(--bg);
+  border-bottom: 0.0625rem solid var(--border);
+}
+
+.nov-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.95rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nov-toggle > span {
+  display: grid;
+  min-width: 0;
+}
+
+.nov-toggle small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nov-toggle strong {
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nov-toggle i {
+  flex: none;
+  color: var(--primary);
+}
+
+/* The contents list and the pager are <nav> elements, so the global nav style
+   (width 100%, blur, background, bottom border) is reset first */
+.nov-contents {
+  display: none;
+  width: auto;
+  z-index: 1;
+  backdrop-filter: none;
+  position: absolute;
+  left: var(--container-pad);
+  right: var(--container-pad);
+  top: calc(100% + 0.35rem);
+  flex-direction: column;
+  gap: 0.2rem;
+  max-height: 65vh;
+  padding: 0.6rem;
+  overflow-y: auto;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+
+.nov-contents.is-open {
+  display: flex;
+}
+
+.nov-contents-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nov-contents-title span {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.nov-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.75rem;
+  color: var(--text);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nov-item-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.nov-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.nov-item small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+a.nov-item:hover {
+  background: var(--primary-light);
+}
+
+.nov-item[aria-current='page'] {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+.nov-item[aria-current='page'] small {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.nov-item[aria-current='page'] .nov-item-badge {
+  background: rgb(255 255 255 / 0.2);
+  color: #fff;
+}
+
+.nov-item.is-soon {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.nov-item em {
+  flex: none;
+  padding: 0.1rem 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 62.4375rem;
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+/* ---------- Reading column ---------- */
+.nov-content {
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  scroll-margin-top: calc(var(--nov-top) + 4.5rem);
+}
+
+.nov-page-head {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 0.0625rem solid var(--border);
+}
+
+.nov-eyebrow {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.nov-page-head h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.nov-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.nov-h {
+  margin: 2.25rem 0 1rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Prose */
+.nov-prose {
+  max-width: 44rem;
+}
+
+.nov-p {
+  margin: 0 0 1.15rem;
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.nov-p strong {
+  color: var(--text);
+}
+
+.nov-p.is-lead {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.nov-section {
+  margin-bottom: 1.75rem;
+}
+
+.nov-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.nov-section h3::before {
+  content: '';
+  flex: none;
+  width: 0.28rem;
+  height: 1.3em;
+  border-radius: 62.4375rem;
+  background: var(--gradient);
+}
+
+/* ---------- Overview ---------- */
+.nov-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
+}
+
+.nov-facts div {
+  padding: 0.9rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--bg);
+}
+
+.nov-facts dt {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nov-facts dd {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.nov-themes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.nov-theme {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.95rem;
+  background: var(--bg);
+}
+
+.nov-theme-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.nov-theme h4,
+.nov-tip h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.nov-theme p,
+.nov-tip p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.nov-tips {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.nov-tip {
+  padding: 1.1rem 1.15rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.95rem;
+  background: var(--card);
+}
+
+.nov-tip > span {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.nov-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  border-radius: var(--radius);
+  background: var(--gradient-hero);
+  color: #fff;
+}
+
+.nov-cta h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.nov-cta p {
+  margin: 0;
+  color: rgb(255 255 255 / 0.88);
+}
+
+/* ---------- Characters ---------- */
+.nov-group {
+  --hue: 245;
+  margin-top: 2.25rem;
+}
+
+.nov-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.nov-group-title span {
+  padding: 0.05rem 0.6rem;
+  border-radius: 62.4375rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.nov-chars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.nov-char {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.95rem;
+  background: var(--bg);
+}
+
+.nov-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: hsl(var(--hue) 60% 40%);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.nov-char-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.nov-char h4 {
+  margin: 0.1rem 0 0.5rem;
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.nov-char .nov-p {
+  margin-bottom: 0.65rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.nov-char .nov-p:last-child {
+  margin-bottom: 0;
+}
+
+.nov-symbols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nov-symbols li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-left: 0.25rem solid var(--primary);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.nov-symbols span {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---------- Final note and takeaways ---------- */
+.nov-note,
+.nov-takeaways {
+  margin-top: 2rem;
+  padding: clamp(1.1rem, 3vw, 1.5rem);
+  border: 0.0625rem solid var(--border);
+  border-left: 0.3rem solid var(--primary);
+  border-radius: 0.95rem;
+  background: var(--primary-light);
+}
+
+.nov-note h3,
+.nov-takeaways h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.nov-note h3 i,
+.nov-takeaways h3 i {
+  color: var(--primary);
+}
+
+.nov-note .nov-p {
+  color: var(--text);
+}
+
+.nov-note .nov-p:last-child {
+  margin-bottom: 0;
+}
+
+.nov-takeaways ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nov-takeaways li {
+  position: relative;
+  padding-left: 2rem;
+  line-height: 1.7;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.nov-takeaways li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ---------- Previous / next ---------- */
+.nov-pager {
+  position: static;
+  z-index: auto;
+  width: auto;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 0.0625rem solid var(--border);
+}
+
+.nov-pager-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.95rem 1.1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.95rem;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nov-pager-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+  transform: translateY(-0.125rem);
+}
+
+.nov-pager-card small {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.nov-pager-card strong {
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.nov-pager-card.is-next {
+  text-align: right;
+}
+
+/* ---------- Tablets and up ---------- */
+@media (min-width: 48em) {
+  .nov-themes,
+  .nov-tips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nov-chars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nov-char.is-wide {
+    grid-column: 1 / -1;
+  }
+
+  .nov-symbols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nov-pager {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nov-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Large screens: the contents become a sticky side list ---------- */
+@media (min-width: 64em) {
+  .nov-shell {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    padding-top: 1.5rem;
+  }
+
+  .nov-nav {
+    position: sticky;
+    top: calc(var(--nov-top) + 0.75rem);
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .nov-toggle {
+    display: none;
+  }
+
+  .nov-contents {
+    display: flex;
+    position: static;
+    max-height: calc(100vh - var(--nov-top) - 1.5rem);
+    box-shadow: none;
+  }
+
+  .nov-content {
+    scroll-margin-top: calc(var(--nov-top) + 1rem);
+  }
+}

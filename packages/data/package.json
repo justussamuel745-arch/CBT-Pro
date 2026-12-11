@@ -4,5 +4,9 @@
   "private": true,
   "type": "module",
   "main": "./src/index.js",
-  "exports": { ".": "./src/index.js" }
+  "exports": {
+    ".": "./src/index.js",
+    "./syllabus": "./src/content/syllabus/index.js",
+    "./novels": "./src/content/novels/index.js"
+  }
 }

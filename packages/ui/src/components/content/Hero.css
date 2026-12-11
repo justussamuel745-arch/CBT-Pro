@@ -1,0 +1,137 @@
+/* =====================================
+   SHARED HERO BAND (syllabus, novel and list pages)
+   A brand gradient with white text. The gradient token has its own
+   dark-mode version, so the band is correct in light and dark mode.
+====================================== */
+.ui-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-hero);
+  color: #fff;
+  padding: clamp(1.5rem, 5vw, 2.75rem) 0 clamp(2rem, 6vw, 3.5rem);
+}
+
+/* Soft decorative circles */
+.ui-hero::before,
+.ui-hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.07);
+  pointer-events: none;
+}
+
+.ui-hero::before {
+  width: 20rem;
+  height: 20rem;
+  top: -9rem;
+  right: -6rem;
+}
+
+.ui-hero::after {
+  width: 11rem;
+  height: 11rem;
+  bottom: -5rem;
+  left: 30%;
+}
+
+.ui-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.ui-hero .breadcrumb {
+  margin-bottom: 1rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.ui-hero .breadcrumb a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ui-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 0.0625rem solid rgb(255 255 255 / 0.3);
+  border-radius: 62.4375rem;
+  background: rgb(255 255 255 / 0.14);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ui-hero h1 {
+  margin: 0.85rem 0 0.5rem;
+  font-size: clamp(1.9rem, 1.3rem + 2.8vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.ui-hero-lead {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+  line-height: 1.65;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.ui-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Buttons that sit on the gradient */
+.ui-btn-light,
+.ui-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.85rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ui-btn-light {
+  background: #fff;
+  color: #312e81;
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.2);
+}
+
+.ui-btn-ghost {
+  border: 0.09375rem solid rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+
+.ui-btn-light:hover,
+.ui-btn-ghost:hover {
+  transform: translateY(-0.125rem);
+}
+
+.ui-btn-ghost:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.ui-btn-light:focus-visible,
+.ui-btn-ghost:focus-visible {
+  outline: 0.1875rem solid #fff;
+  outline-offset: 0.15rem;
+}
+
+@media (max-width: 30em) {
+  .ui-hero-actions > * {
+    flex: 1 1 100%;
+  }
+}

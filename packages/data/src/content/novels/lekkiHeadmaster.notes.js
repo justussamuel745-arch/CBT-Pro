@@ -1,10 +1,10 @@
 /* Study notes for The Lekki Headmaster, in structured form.
    Converted from the HTML notes in lib/data/notes.js (LEKKI001), with the same wording.
    Inline marks inside text: **bold** and *italic*. A line break inside a paragraph is a real "\n".
-   Rendered by components/novel/NovelTemplate.jsx. */
+   Rendered by NovelTemplate in @cbtpro/ui. */
 export const LEKKI_NOTES = {
  "characters": {
-  "intro": "Below is a detailed breakdown of every named character in the novel, grouped by the\nworld they belong to, with a full summary of the role each one plays in the story.",
+  "intro": "Below is a detailed breakdown of every named character in the novel, grouped by the world they belong to, with a full summary of the role each one plays in the story.",
   "groups": [
    {
     "title": "The Central Character",

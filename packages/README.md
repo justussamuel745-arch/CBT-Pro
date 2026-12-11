@@ -7,16 +7,21 @@ packages/
   styles/  @cbtpro/styles   design tokens, base reset, shared layout CSS
   data/    @cbtpro/data     site/app URLs, BACKEND_URL, ACTIVATION_PRICE, subjects (+images), formatName,
                             subjectSlug / findSubjectBySlug, hasPdfSyllabus, LEGAL_LINKS
+                            Long content loads from sub-paths so it is not in every bundle:
+                              @cbtpro/data/syllabus  syllabus data (mathematics.js ...), resolveSyllabus, getSyllabusSubjects
+                              @cbtpro/data/novels    novel data (The Lekki Headmaster), getNovel
   api/     @cbtpro/api      ApiError, handleResponse, publicRequest, encrypt/decrypt
   ads/     @cbtpro/ads      Monetag only: MonetagController, loader, isCrawler, master ad switch
   ui/      @cbtpro/ui       shared React code, grouped by function
     src/components/
       layout/       Menu (drawer), ThemeToggle
       navigation/   SmartLink (router link, or plain <a> for absolute URLs)
-      content/      MarkdownContent, QuestionImage
+      content/      MarkdownContent, QuestionImage, InlineText, Hero.css (shared gradient hero band)
+      syllabus/     SyllabusTemplate, SyllabusList, SyllabusNotice (data from @cbtpro/data/syllabus)
+      novel/        NovelTemplate (data from @cbtpro/data/novels)
       feedback/     Loading, Invalid
       icons/        Ic
-    src/hooks/      useAutoThemeColor
+    src/hooks/      useAutoThemeColor, useStickyOffset (keeps sticky bars under the page header)
 ```
 
 ## Rules

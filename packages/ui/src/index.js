@@ -10,6 +10,15 @@ export { SmartLink } from './components/navigation/SmartLink'
 // content
 export { MarkdownContent } from './components/content/MarkdownContent'
 export { QuestionImage } from './components/content/QuestionImage'
+export { InlineText } from './components/content/InlineText'
+
+// syllabus pages (data comes from '@cbtpro/data/syllabus')
+export { SyllabusTemplate } from './components/syllabus/SyllabusTemplate'
+export { SyllabusList } from './components/syllabus/SyllabusList'
+export { SyllabusNotice } from './components/syllabus/SyllabusNotice'
+
+// novel study pages (data comes from '@cbtpro/data/novels')
+export { NovelTemplate } from './components/novel/NovelTemplate'
 
 // feedback
 export { Loading } from './components/feedback/Loading'

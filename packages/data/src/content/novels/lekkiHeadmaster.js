@@ -1,4 +1,4 @@
-import { LEKKI_NOTES } from './lekkiHeadmaster.notes'
+import { LEKKI_NOTES } from './lekkiHeadmaster.notes.js'
 
 /* Everything the novel page shows, as data. The character guide and chapter notes come from
    lekkiHeadmaster.notes.js; the text below is the overview, facts and themes. */
@@ -7,6 +7,7 @@ export const lekkiHeadmaster = {
   title: 'The Lekki Headmaster',
   author: 'Kabir Alabi Garba',
   tagline: 'Characters, chapter-by-chapter notes, themes and key takeaways.',
+  metaTitle: 'The Lekki Headmaster by Kabir Alabi Garba: Study Notes',
   metaDescription:
     'Study notes on The Lekki Headmaster by Kabir Alabi Garba: a guide to the characters, chapter-by-chapter notes, themes and key takeaways.',
   practiceId: 'LEKKI001',

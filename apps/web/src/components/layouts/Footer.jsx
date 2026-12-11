@@ -34,8 +34,8 @@ export function Footer() {
             <Link to="">AI Tutor</Link>
             <SmartLink to={appUrl('/simulator')}>Mock Exam</SmartLink>
             <SmartLink to={appUrl('/study')}>Past Questions</SmartLink>
-            <SmartLink to={appUrl('/syllabus')}>2027 Syllabus</SmartLink>
-            <SmartLink to={appUrl('/novel/the-lekki-headmaster')}>The Lekki Headmaster</SmartLink>
+            <Link to="/syllabus">2027 Syllabus</Link>
+            <Link to="/novel/the-lekki-headmaster">The Lekki Headmaster</Link>
           </div>
           <div>
             <h4>Support</h4>

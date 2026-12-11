@@ -1,4 +1,4 @@
-import { SUBJECTS_DATA, appUrl, hasPdfSyllabus } from '@cbtpro/data'
+import { SUBJECTS_DATA, hasPdfSyllabus } from '@cbtpro/data'
 import { SUBJECT_LIST, subjectSlug } from '@/lib/data/pastQuestionsContent'
 import { GUEST_PATH } from '@/lib/config/publicLinks'
 import { SUBJECT_CONTENT, buildFallbackContent } from '../data/subjectContent'
@@ -86,11 +86,9 @@ function buildFaqs({ name, slug, total, topicCount, firstYear, lastYear }) {
 
 /* ---------- Study guide and syllabus links ---------- */
 
-// The syllabus page lives on the app (open to everyone): app.cbtpro.site/syllabus/:subject
-export const syllabusUrl = (slug) => appUrl(`/syllabus/${slug}`)
-
-// Study notes for the novel, also on the app
-export const NOVEL_URL = appUrl('/novel/the-lekki-headmaster')
+// The syllabus and novel notes are pages on this site (the app has its own copy that is not indexed)
+export const syllabusUrl = (slug) => `/syllabus/${slug}`
+export const NOVEL_URL = '/novel/the-lekki-headmaster'
 
 // Turns the placeholders in subjectGuides.js (SYLLABUS, NOVEL, TOPICS) into real links
 function resolveGuideLink(resource, slug) {

@@ -1,0 +1,691 @@
+/* =====================================
+   SYLLABUS PAGES (template and list)
+   Only design tokens are used for colour, so every part follows light and dark mode.
+   Phones first: a sticky, sideways-scrolling section bar. From 64em: a sticky side list.
+   The sticky offset is the height of the page header: set --sticky-top on a parent to change it.
+====================================== */
+.syl {
+  --syl-top: var(--sticky-top, 5rem);
+  color: var(--text);
+}
+
+/* ---------- Hero extras ---------- */
+.syl-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 24rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.syl-stats li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.7rem 0.5rem;
+  border: 0.0625rem solid rgb(255 255 255 / 0.22);
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 0.12);
+  text-align: center;
+}
+
+.syl-stats strong {
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.syl-stats span {
+  font-size: 0.78rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* ---------- Shell: side list + main column ---------- */
+.syl-shell {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding-top: 1rem;
+  padding-bottom: 3rem;
+}
+
+/* On phones the search and the section bar are direct children of the shell */
+.syl-side {
+  display: contents;
+}
+
+.syl-search {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+  padding: 0.7rem 0.95rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--card);
+  color: var(--text-muted);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.syl-search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem var(--primary-light);
+}
+
+.syl-search input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.syl-search input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ---------- Section list ---------- */
+/* These lists are <nav> elements, so the global nav style (width 100%, blur, border) is reset first */
+.syl-nav {
+  position: sticky;
+  top: var(--syl-top);
+  z-index: 15;
+  width: auto;
+  backdrop-filter: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 calc(var(--container-pad) * -1) 1rem;
+  padding: 0.6rem var(--container-pad);
+  overflow-x: auto;
+  background: var(--bg);
+  border-bottom: 0.0625rem solid var(--border);
+  scrollbar-width: none;
+}
+
+.syl-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.syl-nav-item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 62.4375rem;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.syl-nav-num {
+  display: grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.3rem;
+  border-radius: 62.4375rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.syl-nav-text small {
+  display: none;
+}
+
+.syl-nav-item:hover {
+  border-color: var(--primary);
+}
+
+.syl-nav-item[aria-current='true'] {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+
+.syl-nav-item[aria-current='true'] .syl-nav-num {
+  background: rgb(255 255 255 / 0.2);
+  color: #fff;
+}
+
+/* ---------- Cards ---------- */
+.syl-main {
+  min-width: 0;
+}
+
+.syl-card {
+  margin-bottom: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.syl-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.syl-intro > p {
+  margin: 0 0 1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.syl-aims {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: aim;
+}
+
+.syl-aims li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  counter-increment: aim;
+  line-height: 1.6;
+}
+
+.syl-aims li::before {
+  content: counter(aim);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.syl-result {
+  margin: 0 0 1.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--primary-light);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.syl-result button {
+  margin-left: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Sections and topics ---------- */
+.syl-section {
+  margin-bottom: 2.25rem;
+  scroll-margin-top: calc(var(--syl-top) + 4.5rem);
+}
+
+.syl-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.syl-section-title small {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.syl-section-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.5rem;
+  border-radius: 0.85rem;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.syl-topics {
+  display: grid;
+  gap: 1rem;
+}
+
+.syl-topic {
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  scroll-margin-top: calc(var(--syl-top) + 4.5rem);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.syl-topic:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.syl-topic-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 0.0625rem solid var(--border);
+}
+
+.syl-topic-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.syl-topic-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.syl-topic-title h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.syl-topic-title p {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.syl-topic-count {
+  flex: none;
+  padding: 0.2rem 0.65rem;
+  border-radius: 62.4375rem;
+  background: var(--bg);
+  border: 0.0625rem solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.syl-topic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.syl-panel {
+  min-width: 0;
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+
+.syl-panel-goals {
+  background: var(--primary-light);
+  border-top: 0.0625rem solid var(--border);
+}
+
+.syl-panel h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.syl-panel h4 i {
+  color: var(--primary);
+}
+
+.syl-single {
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* Lettered (a, b, c) and roman (i, ii, iii) markers, drawn with counters */
+.syl-marks {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: mark;
+}
+
+.syl-marks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  counter-increment: mark;
+  line-height: 1.6;
+}
+
+.syl-marks li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.syl-marks li::before {
+  content: counter(mark, lower-alpha) '.';
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 1.7rem;
+  height: 1.55rem;
+  padding: 0 0.35rem;
+  margin-top: 0.1rem;
+  border-radius: 0.45rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.syl-marks-roman li::before {
+  content: counter(mark, lower-roman) '.';
+}
+
+.syl-panel-goals .syl-marks li::before {
+  background: var(--card);
+}
+
+/* ---------- Recommended texts, call to action, source ---------- */
+.syl-texts {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.syl-texts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.syl-texts i {
+  flex: none;
+  margin-top: 0.3rem;
+  color: var(--primary);
+}
+
+.syl-texts span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.syl-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  border-radius: var(--radius);
+  background: var(--gradient-hero);
+  color: #fff;
+}
+
+.syl-cta h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.syl-cta p {
+  margin: 0;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.syl-source {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---------- List page ---------- */
+.syl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.syl-subject {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.syl-subject:hover {
+  transform: translateY(-0.25rem);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.syl-subject:focus-visible {
+  outline: 0.15rem solid var(--primary);
+  outline-offset: 0.15rem;
+}
+
+.syl-subject-icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  background: var(--primary-light);
+}
+
+.syl-subject-icon img {
+  width: 2.1rem;
+  height: 2.1rem;
+  object-fit: contain;
+}
+
+.syl-subject h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.syl-subject p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.syl-subject-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.syl-subject-tag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 62.4375rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* ---------- Tablets and up ---------- */
+@media (min-width: 48em) {
+  .syl-topic-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .syl-panel-goals {
+    border-top: 0;
+    border-left: 0.0625rem solid var(--border);
+  }
+
+  .syl-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Large screens: the section list becomes a sticky side panel ---------- */
+@media (min-width: 64em) {
+  .syl-shell {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .syl-side {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: calc(var(--syl-top) + 0.75rem);
+    max-height: calc(100vh - var(--syl-top) - 1.5rem);
+  }
+
+  .syl-nav {
+    position: static;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    background: transparent;
+    border: 0;
+  }
+
+  .syl-nav-item {
+    padding: 0.65rem 0.8rem 0.65rem 0.65rem;
+    border-radius: 0.85rem;
+    white-space: normal;
+  }
+
+  .syl-nav-text small {
+    display: block;
+    margin-top: 0.05rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .syl-nav-item[aria-current='true'] .syl-nav-text small {
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  .syl-section,
+  .syl-topic {
+    scroll-margin-top: calc(var(--syl-top) + 1rem);
+  }
+}
+
+/* ---------- Notice (no full syllabus yet) ---------- */
+.syl-notice {
+  max-width: 34rem;
+  margin: clamp(2rem, 8vw, 4.5rem) auto;
+  padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1.25rem, 4vw, 2rem);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+}
+
+.syl-notice-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.syl-notice h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.syl-notice p {
+  margin: 0 0 1.5rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.syl-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}

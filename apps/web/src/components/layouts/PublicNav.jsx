@@ -21,7 +21,7 @@ const DRAWER_SECTIONS = [
 
 /* Header for every public (crawlable) page. Small screens and tablets: menu icon left, logo,
    auth actions right. Desktop: logo left, the main links centered, auth actions right.
-   Links to the app (syllabus, novel notes) are plain links; pages on this site use the router. */
+   The syllabus and novel notes are pages on this site too (the app has its own copy that is not indexed). */
 export function PublicNav() {
   const { scrolled, progress } = useScrollProgress()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -48,17 +48,11 @@ export function PublicNav() {
             </div>
 
             <div className="public-nav-links">
-              {PUBLIC_NAV_LINKS.map((link) =>
-                link.external ? (
-                  <SmartLink key={link.to} to={link.to} className="public-nav-link">
-                    {link.label}
-                  </SmartLink>
-                ) : (
-                  <NavLink key={link.to} to={link.to} className="public-nav-link">
-                    {link.label}
-                  </NavLink>
-                )
-              )}
+              {PUBLIC_NAV_LINKS.map((link) => (
+                <NavLink key={link.to} to={link.to} className="public-nav-link">
+                  {link.label}
+                </NavLink>
+              ))}
             </div>
 
             <div className="nav-right">
