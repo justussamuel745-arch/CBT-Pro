@@ -1,28 +1,17 @@
 import englishImg from './images/english.jpg';
 import mathematicsImg from './images/mathematics.jpg';
-import arabicImg from './images/arabic.jpg';
-import yorubaImg from './images/yoruba.jpg';
-import igboImg from './images/igbo.jpg';
 import chemistryImg from './images/chemistry.jpg';
 import physicsImg from './images/physics.jpg';
 import biologyImg from './images/biology.jpg';
 import governmentImg from './images/government.jpg';
 import literatureImg from './images/literature.jpg';
 import economicsImg from './images/economics.jpg';
-import musicImg from './images/music.jpg';
-import fineArtImg from './images/fine-art.jpg';
 import crkImg from './images/crk.jpg';
-import agricultureImg from './images/agriculture.jpg';
 import geographyImg from './images/geography.jpg';
 import accountingImg from './images/accounting.jpg';
 import commerceImg from './images/commerce.jpg';
 import irkImg from './images/irk.jpg';
-import computerImg from './images/computer.jpg';
-import physicalHealthImg from './images/physicalHealth.jpg';
-import hausaImg from './images/hausa.jpg';
 import historyImg from './images/history.jpg';
-import frenchImg from './images/french.jpg';
-import homeEconomicsImg from './images/homeEconomics.jpg';
 import lekkiHeadmasterImg from './images/lekkiHeadmaster.png';
 
 /* AVAILABLE SUBJECTS */
@@ -1061,7 +1050,7 @@ export const SUBJECTS_DATA = [
     ],
     category: 'arts',
     studyMaterial: {
-      syllabus: false,
+      syllabus: true,
       search: true,
       note: false,
     },
@@ -1259,7 +1248,7 @@ export const SUBJECTS_DATA = [
     ],
     category: 'commercial',
     studyMaterial: {
-      syllabus: false,
+      syllabus: true,
       search: true,
       note: false,
     },

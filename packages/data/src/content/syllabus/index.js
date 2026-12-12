@@ -3,13 +3,23 @@ import { formatName } from '../../subjects/formatName.js'
 import { subjectSlug, findSubjectBySlug } from '../../subjects/subjectSlug.js'
 import { hasPdfSyllabus } from '../../subjects/syllabusAvailability.js'
 import { mathematics } from './mathematics.js'
+import { physics } from './physics.js'
+import { biology } from './biology.js'
+import { geography } from './geography.js'
+import { chemistry } from './chemistry.js'
+import { accounting } from './accounting.js'
+import { economics } from './economics.js'
+import { english } from './english.js'
+import { government } from './government.js'
+import { history } from './history.js'
+import { commerce } from './commerce.js'
 
 /* Syllabus data for /syllabus/:subject on both sites.
    Import it from '@cbtpro/data/syllabus' (not the main entry), so it only loads where it is used.
    Subjects with a data file get the full syllabus page. Subjects with only the official PDF
    (see PDF_SYLLABUS) link to the PDF. To add a subject, create its data file (same shape as
    mathematics.js) and list it in SYLLABI. */
-const SYLLABI = { mathematics }
+const SYLLABI = { mathematics, physics, biology, geography, chemistry, accounting, economics, english, government, history, commerce }
 
 export const getSyllabus = (slug) => SYLLABI[slug] ?? null
 
