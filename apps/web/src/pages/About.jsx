@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 import { Helmet } from 'react-helmet-async';
+import { siteUrl } from '@cbtpro/data';
 import { Footer } from '@/components/layouts/Footer';
-import { SUPPORT_EMAIL } from '@lib/config/contactInfo'
+import { SUPPORT_EMAIL } from '@lib/config/contactInfo';
 import './About.css';
 
 
@@ -14,9 +15,12 @@ export default function About(){
           name="description"
           content="Learn about CBT Pro, our mission and how we help students prepare for JAMB through realistic CBT practice and detailed explanations."
         />
-        <link
-          rel="canonical"
-          href="/about"
+        <link rel="canonical" href={siteUrl('/about')} />
+        <meta property="og:url" content={siteUrl('/about')} />
+        <meta property="og:title" content="About CBT Pro | JAMB Preparation" />
+        <meta
+          property="og:description"
+          content="Learn about CBT Pro, our mission and how we help students prepare for JAMB through realistic CBT practice and detailed explanations."
         />
       </Helmet>
       

@@ -13,6 +13,12 @@ export default function Syllabus() {
         <title>{`${syllabusListMeta.title} | CBT Pro`}</title>
         <meta name="description" content={syllabusListMeta.description} />
         <link rel="canonical" href={`${SITE_URL}/syllabus`} />
+        <meta property="og:url" content={`${SITE_URL}/syllabus`} />
+        <meta property="og:title" content={`${syllabusListMeta.title} | CBT Pro`} />
+        <meta
+          property="og:description"
+          content={syllabusListMeta.description}
+        />
       </Helmet>
       <PublicNav />
       <SyllabusList items={getSyllabusSubjects()} />

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Helmet } from 'react-helmet-async';
 import { ACTIVATION_PRICE } from '@cbtpro/data';
 import { SUPPORT_EMAIL } from '@lib/config/contactInfo';
+import { siteUrl } from '@cbtpro/data';
 import './HelpCenter.css';
 
 const categories = [
@@ -297,7 +298,13 @@ export default function HelpCenter() {
         />
         <link
           rel="canonical"
-          href="https://www.cbtpro.site/help"
+          href={siteUrl('/help')}
+        />
+        <meta property="og:url" content={siteUrl('/help')} />
+        <meta property="og:title" content="CBT Pro Help Center | Support and FAQs" />
+        <meta
+          property="og:description"
+          content="Find answers to common questions about CBT Pro, account registration, JAMB practice, examinations and platform features."
         />
       </Helmet>
       

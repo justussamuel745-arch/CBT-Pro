@@ -23,6 +23,12 @@ export default function SyllabusSubject() {
           <title>{`${meta.title} | CBT Pro`}</title>
           <meta name="description" content={meta.description} />
           <link rel="canonical" href={`${SITE_URL}/syllabus/${slug}`} />
+          <meta property="og:url" content={`${SITE_URL}/syllabus/${slug}`} />
+        <meta property="og:title" content={`${meta.title} | CBT Pro`} />
+        <meta
+          property="og:description"
+          content={meta.description}
+        />
         </Helmet>
         <PublicNav />
         <SyllabusTemplate

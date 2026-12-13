@@ -97,6 +97,7 @@ export default function JambPastQuestions() {
         <title>{SEO_TITLE}</title>
         <meta name="description" content={SEO_DESCRIPTION} />
         <link rel="canonical" href={PAGE_URL} />
+        <meta property="og:url" content={PAGE_URL} />
         <meta property="og:title" content={SEO_TITLE} />
         <meta property="og:description" content={SEO_DESCRIPTION} />
         <script type="application/ld+json">{JSON.stringify(STRUCTURED_DATA)}</script>

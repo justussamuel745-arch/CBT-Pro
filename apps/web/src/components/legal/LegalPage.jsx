@@ -53,6 +53,12 @@ export default function LegalPage({ path, title, metaTitle, description, updated
         <title>{metaTitle}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={`${SITE_URL}${path}`} />
+        <meta property="og:url" content={`${SITE_URL}${path}`}/>
+        <meta property="og:title" content={metaTitle} />
+        <meta
+          property="og:description"
+          content={description}
+        />
       </Helmet>
 
       <PublicNav />

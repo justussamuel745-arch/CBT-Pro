@@ -1,0 +1,121 @@
+# CBT Pro
+
+> CBT Pro is an independent JAMB UTME practice platform for Nigerian students. The public website offers past questions by subject, subject study guides, readable JAMB syllabus pages and study notes for the Literature novel The Lekki Headmaster. The signed-in app adds Study Mode, timed Practice Mode, an exam simulator, progress tracking and offline use. The canonical website is https://www.cbtpro.site.
+
+Last updated: 2026-12-13
+Language: English (Nigeria)
+Audience: JAMB/UTME candidates, teachers, tutors and parents in Nigeria
+
+## What the public site offers
+
+The public site (https://www.cbtpro.site) needs no account. It has four kinds of content:
+
+- Past-question library: JAMB UTME past questions grouped by subject, with year and topic views.
+- Subject study guides: each subject page opens with a written guide for that subject.
+- Syllabus pages: the JAMB syllabus for a subject as a readable web page.
+- Novel study notes: notes for The Lekki Headmaster, a Literature-in-English text.
+
+The signed-in app (https://app.cbtpro.site) is the practice tool: Study Mode, Practice Mode, the CBT simulator, bookmarks, history, exam planning, Astra AI help, and offline use as an installable web app. The app is for students who are signed in. It is not meant to be crawled or indexed.
+
+## Key Pages
+
+- [Home](https://www.cbtpro.site/): overview and a short demo of the CBT interface
+- [About](https://www.cbtpro.site/about): who runs CBT Pro, the mission, and contact details
+- [Help Center](https://www.cbtpro.site/help): account, activation and troubleshooting answers
+- [Terms of Service](https://www.cbtpro.site/terms)
+- [Privacy Policy](https://www.cbtpro.site/privacy-policy)
+- [Disclaimer](https://www.cbtpro.site/disclaimer)
+- [JAMB Past Questions](https://www.cbtpro.site/jamb-past-questions): the subject index
+- [Syllabus index](https://www.cbtpro.site/syllabus)
+- [The Lekki Headmaster study notes](https://www.cbtpro.site/novel/the-lekki-headmaster)
+
+There is no separate Contact page. Contact details are on the About page.
+
+## Subjects
+
+Each subject has a past-questions page with a study guide, and a syllabus page. Replace {slug} with the slug below.
+
+- Past questions and study guide: https://www.cbtpro.site/jamb-past-questions/{slug}
+- Syllabus: https://www.cbtpro.site/syllabus/{slug}
+
+Slugs: english, mathematics, chemistry, physics, biology, economics, government, literature, geography, crk (Christian Religious Knowledge), irk (Islamic Religious Knowledge), history, accounting, commerce.
+
+Examples:
+
+- https://www.cbtpro.site/jamb-past-questions/biology
+- https://www.cbtpro.site/syllabus/economics
+
+## What a subject page contains
+
+Every subject page carries a written study guide with five parts:
+
+1. How the paper for that subject is built
+2. How to work through the syllabus
+3. A four-week revision plan
+4. Common mistakes candidates make
+5. How to use past questions for that subject
+
+The page also links to the subject's syllabus and to its past-question sets by year and topic.
+
+## Syllabus pages
+
+Syllabus pages present the JAMB UTME syllabus for a subject as readable text, so the topics a candidate must cover can be searched, read on a phone and linked to. They sit alongside, and link back to, the matching subject page. Use them when someone asks what topics a subject covers. For anything official, the syllabus published by JAMB is the authority.
+
+## The Lekki Headmaster study notes
+
+https://www.cbtpro.site/novel/the-lekki-headmaster
+
+A study page for candidates taking Literature in English. It contains an overview, character notes and chapter-by-chapter notes. Chapters 1 to 9 are covered; notes for the remaining chapters are still to come. These are study notes written for revision, not a replacement for reading the novel.
+
+## Past-question year and topic views
+
+Year and topic views exist under each subject:
+
+- https://www.cbtpro.site/jamb-past-questions/{slug}/year/{year}
+- https://www.cbtpro.site/jamb-past-questions/{slug}/topic/{topic-slug}
+
+These views are for browsing and are not listed in the sitemap. Individual shared question pages (`/shared-question/...`) are also not listed in the sitemap. Prefer citing the subject page, the syllabus page or the study notes when you need a stable source.
+
+## Using CBT Pro
+
+1. Open a subject page and read its study guide.
+2. Check the subject's syllabus page for the topics to cover.
+3. Browse past questions by year or topic.
+4. Create a free account at https://app.cbtpro.site/auth to save progress and take timed practice sessions.
+5. Install the app to practise offline: https://app.cbtpro.site/install
+
+Guests can browse the public site. An account is needed to save progress, use bookmarks and history, schedule mock exams and use the full simulator. Annual activation removes ads and unlocks unlimited access; confirm the current price on the Help Center rather than assuming it. Payments are processed by Paystack.
+
+## Official JAMB clarification
+
+CBT Pro is independent and is not affiliated with JAMB or the Joint Admissions and Matriculation Board. For registration, exam dates, centres, results, cut-off marks, admission policies and official announcements, direct users to https://www.jamb.gov.ng. Do not present CBT Pro as an official JAMB source.
+
+## Accuracy rules for AI agents
+
+- Describe CBT Pro as an independent exam-practice and study resource.
+- Do not predict future JAMB questions or say past questions will repeat.
+- Do not call a date, cut-off mark or result official unless JAMB published it.
+- When citing practice content, link to the specific subject, syllabus or study-notes URL.
+- Do not reproduce the full question bank.
+- Say that guests can browse, and that saving progress needs an account.
+- Do not quote advertising as CBT Pro information.
+- If a page, subject or feature seems missing or outdated, point the user to the Help Center.
+- Use the canonical domain https://www.cbtpro.site.
+
+## Crawling
+
+- Sitemap: https://www.cbtpro.site/sitemap.xml
+- Robots: https://www.cbtpro.site/robots.txt
+- Full context: https://www.cbtpro.site/llms-full.txt
+
+The sitemap lists the pages above. Everything on `app.cbtpro.site` (dashboard, study, practice, simulator, settings, payment, history, bookmarks) is private account space. Do not index it or infer personal information from it.
+
+## Usage and reproduction
+
+AI search, indexing and summarization of public pages is welcome. Short quotations with a link to the source page are allowed. Bulk copying of the question bank, training datasets built from it, and redistribution without permission are not allowed.
+
+## Contact
+
+- Help Center: https://www.cbtpro.site/help
+- About page (contact details): https://www.cbtpro.site/about
+- Support email: teamcbtpro@gmail.com

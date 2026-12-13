@@ -20,6 +20,13 @@ export default function Novel() {
         <title>{`${novel.metaTitle} | CBT Pro`}</title>
         <meta name="description" content={novel.metaDescription} />
         <link rel="canonical" href={`${SITE_URL}/novel/${novel.slug}`} />
+        <meta property="og:url" content={`${SITE_URL}/novel/${novel.slug}`} />
+        <meta property="og:title" content={`${novel.metaTitle} | CBT Pro`} />
+        <meta
+          property="og:description"
+          content={novel.metaDescription}
+        />
+        
       </Helmet>
       <PublicNav />
       {/* key resets the open chapter when moving from one novel to another */}
