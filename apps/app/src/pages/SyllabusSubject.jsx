@@ -1,7 +1,8 @@
-import { Link, useParams } from 'react-router';
+import { useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { Helmet } from 'react-helmet-async';
 import { SmartLink, Invalid, SyllabusTemplate, SyllabusNotice } from '@cbtpro/ui';
-import { siteUrl } from '@cbtpro/data';
+import { siteUrl, APP_URL} from '@cbtpro/data';
 import { resolveSyllabus, syllabusMeta } from '@cbtpro/data/syllabus';
 import { authStore } from '@/stores/authStore';
 import { PDFViewer } from '@/components/common/PdfViewer';
@@ -14,11 +15,19 @@ import { PublicPageHeader } from '@/components/layouts/PublicPageHeader';
 export default function SyllabusSubject() {
   const token = authStore((state) => state.token);
   const { subject: slug } = useParams();
-  const page = resolveSyllabus(slug);
+  const [ searchParams ] = useSearchParams()
+  const kind = searchParams.get('kind')
+  const page = resolveSyllabus(slug)
 
-  if (page.kind === 'missing') return <Invalid />;
+  const kinds = ['missing', 'full', 'pdf']
 
-  if (page.kind === 'full') {
+  const pageKind = (!kind || !kinds.includes(kind))
+    ? page.kind
+    : kind
+
+  if (pageKind === 'missing') return <Invalid />;
+
+  if (pageKind === 'full') {
     const meta = syllabusMeta(page.syllabus);
     return (
       <>
@@ -31,19 +40,19 @@ export default function SyllabusSubject() {
           syllabus={page.syllabus}
           homeHref={token ? '/' : siteUrl('/')}
           practiceHref={siteUrl(`/jamb-past-questions/${slug}`)}
-          pdfHref={page.syllabus.pdfUrl}
+          pdfHref={`${APP_URL}/syllabus/${slug}?kind=pdf`}
         />
       </>
     );
   }
 
-  if (page.kind === 'pdf') {
+  if (pageKind === 'pdf') {
     return (
       <>
         <Helmet>
-          <title>{`${page.name} Syllabus | CBT Pro`}</title>
+          <title>{`${slug} Syllabus | CBT Pro`}</title>
         </Helmet>
-        <PDFViewer fileUrl={page.pdfPath} />
+        <PDFViewer fileUrl={page?.pdfPath || page.syllabus.pdfUrl} />
       </>
     );
   }

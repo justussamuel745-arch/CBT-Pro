@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { Invalid, SmartLink, SyllabusTemplate, SyllabusNotice } from '@cbtpro/ui'
-import { SITE_URL, appUrl } from '@cbtpro/data'
+import { SITE_URL, appUrl, APP_URL } from '@cbtpro/data'
 import { resolveSyllabus, syllabusMeta } from '@cbtpro/data/syllabus'
 import { PublicNav } from '@/components/layouts/PublicNav'
 import { Footer } from '@/components/layouts/Footer'
@@ -34,7 +34,7 @@ export default function SyllabusSubject() {
         <SyllabusTemplate
           syllabus={page.syllabus}
           practiceHref={`/jamb-past-questions/${slug}`}
-          pdfHref={appUrl(page.syllabus.pdfUrl)}
+          pdfHref={`${APP_URL}/syllabus/${slug}?kind=pdf`}
         />
         <Footer />
       </>
